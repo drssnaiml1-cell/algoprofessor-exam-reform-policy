@@ -6,13 +6,13 @@
 
 *Assess students on what they can **build, defend and ship**, not on what they can memorise.*
 
-[![Live site](https://img.shields.io/badge/Live_site-Interactive_policy-1F3864?style=for-the-badge&logo=githubpages&logoColor=white)](https://drssnaiml1-cell.github.io/algoprofessor-exam-reform-policy/)
-[![Policy PDF](https://img.shields.io/badge/Policy-One--page_PDF-B8860B?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](AlgoProfessor_Exam_Reform_Policy_2026.pdf)
-[![Contact](https://img.shields.io/badge/Implement_it-ceo%40algoprofessor.com-1F3864?style=for-the-badge&logo=maildotru&logoColor=white)](mailto:ceo@algoprofessor.com)
+[![Live site](https://img.shields.io/badge/Live_site-Interactive_policy-000080?style=for-the-badge&logo=githubpages&logoColor=white)](https://drssnaiml1-cell.github.io/algoprofessor-exam-reform-policy/)
+[![Policy PDF](https://img.shields.io/badge/Policy-One--page_PDF-FF9933?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](AlgoProfessor_Exam_Reform_Policy_2026.pdf)
+[![Contact](https://img.shields.io/badge/Implement_it-ceo%40algoprofessor.com-138808?style=for-the-badge&logo=maildotru&logoColor=white)](mailto:ceo@algoprofessor.com)
 
-![NEP 2020](https://img.shields.io/badge/Aligned-NEP_2020-B8860B)
-![NBA/NAAC](https://img.shields.io/badge/OBE-NBA%20%7C%20NAAC-1F3864)
-![LaTeX](https://img.shields.io/badge/Typeset_in-LaTeX-008080?logo=latex&logoColor=white)
+![NEP 2020](https://img.shields.io/badge/Aligned-NEP_2020-FF9933)
+![NBA/NAAC](https://img.shields.io/badge/OBE-NBA%20%7C%20NAAC-000080)
+![LaTeX](https://img.shields.io/badge/Typeset_in-LaTeX-138808?logo=latex&logoColor=white)
 [![Build PDF](https://github.com/drssnaiml1-cell/algoprofessor-exam-reform-policy/actions/workflows/build-pdf.yml/badge.svg)](https://github.com/drssnaiml1-cell/algoprofessor-exam-reform-policy/actions/workflows/build-pdf.yml)
 
 </div>
@@ -25,9 +25,12 @@
 
 The live page has:
 
-- 🍩 a clickable **marks donut chart**: click a component to see what is assessed and where it comes from
-- 🧮 a **student score calculator**: move sliders to see the total, UGC grade and pass status
+Styled only in the Indian flag colours: saffron `#FF9933`, white `#FFFFFF`, India green `#138808` and navy `#000080`.
+
+- 🍩 an animated **marks donut chart** with tabs: click a component to see each element, its marks and where it comes from
+- 🧮 a **student score calculator** with profiles (Topper, Average, Borderline, Strong labs/weak hackathon), a live score ring, UGC grade and pass status
 - 🏆 a **Kaggle leaderboard band calculator**
+- 🔁 a semester timeline, expandable rules and flip cards for each university benchmark
 - 📄 the embedded one-page policy PDF, plus a contact button for universities
 
 ---
@@ -35,12 +38,13 @@ The live page has:
 ## 📊 How the 100 marks are split
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"pie1":"#138808","pie2":"#FF9933","pie3":"#FFFFFF","pie4":"#000080","pieStrokeColor":"#000080","pieStrokeWidth":"2px","pieOuterStrokeColor":"#000080","pieOuterStrokeWidth":"3px","pieTitleTextColor":"#000080","pieSectionTextColor":"#000080","pieLegendTextColor":"#000080","pieOpacity":"1"}}}%%
 pie showData
     title 100-Mark Skill-First Framework
+    "D. Hackathon & Product Development" : 50
     "A. Skill Mastery Labs" : 25
     "B. Kaggle & Open Competitions" : 15
     "C. Industry Skill Evaluation" : 10
-    "D. Hackathon & Product Development" : 50
 ```
 
 | Component | Assessment element | Marks | Adapted from |
@@ -70,6 +74,7 @@ pie showData
 ## 🔁 How a semester runs
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"lineColor":"#000080","primaryTextColor":"#000080","fontFamily":"Times New Roman"}}}%%
 flowchart LR
     A["🧪 Weekly skill labs<br/>& checkpoints"] --> B["🏆 Kaggle<br/>competitions"]
     B --> C["🏭 Industry<br/>problem"]
@@ -77,8 +82,15 @@ flowchart LR
     D --> E["⚡ 24-hour<br/>hackathon end-exam"]
     E --> F["🎤 Launch pitch &<br/>individual oral defence"]
     F --> G["🎓 Grade<br/>(UGC 10-point)"]
-    style E fill:#B8860B,color:#fff,stroke:#1F3864
-    style G fill:#1F3864,color:#fff,stroke:#B8860B
+    classDef saffron fill:#FF9933,stroke:#000080,stroke-width:2px,color:#000080
+    classDef white fill:#FFFFFF,stroke:#000080,stroke-width:2px,color:#000080
+    classDef green fill:#138808,stroke:#000080,stroke-width:2px,color:#FFFFFF
+    classDef navy fill:#000080,stroke:#FF9933,stroke-width:3px,color:#FFFFFF
+    class A,D saffron
+    class B,F white
+    class C green
+    class E navy
+    class G green
 ```
 
 ---
@@ -113,8 +125,18 @@ pdflatex AlgoProfessor_Exam_Reform_Policy_2026.tex
 
 ### Colour palette
 
-| Name | Hex | Use |
+**Website and README (Indian flag colours only)**
+
+| Colour | Hex | Use |
 |---|---|---|
+| Saffron | `#FF9933` | Accents, buttons, Component A |
+| White | `#FFFFFF` | Background, Component B |
+| India green | `#138808` | Pass status, Component D |
+| Navy (Ashoka chakra) | `#000080` | Text, borders, Component C |
+
+**Printed policy PDF:** navy `#1F3864` and gold `#B8860B` (defined at the top of the `.tex` file).
+
+---|---|---|
 | `APNavy` | `#1F3864` | Primary navy |
 | `APGold` | `#B8860B` | Gold accent |
 | `APCream` | `#F3ECD9` | Component cells |

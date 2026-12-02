@@ -7,212 +7,339 @@
 <meta name="description" content="A skill-first, 100-mark assessment framework replacing the written end-semester exam: skill labs, Kaggle, industry evaluation and a hackathon product end-exam.">
 <meta property="og:title" content="AlgoProfessor Examination Reform Policy 2026">
 <meta property="og:description" content="Assess students on what they can build, defend and ship. 100 marks, all earned through demonstrated skill.">
+<meta name="theme-color" content="#FF9933">
 <style>
-:root{--navy:#1F3864;--navy2:#162a4d;--gold:#B8860B;--gold2:#d4a94a;--cream:#F3ECD9;--mist:#E4E9F2;--ink:#1b1f29;--grey:#5a6272;--bg:#fbfaf6}
+/* ===== Indian flag palette only ===== */
+:root{
+ --saffron:#FF9933; --white:#FFFFFF; --green:#138808; --navy:#000080;
+ --saffron-t:rgba(255,153,51,.12); --green-t:rgba(19,136,8,.10); --navy-t:rgba(0,0,128,.07);
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Times New Roman",Times,serif;color:var(--ink);background:var(--bg);font-size:18px;line-height:1.55}
+body{margin:0;font-family:"Times New Roman",Times,serif;color:var(--navy);background:var(--white);font-size:18px;line-height:1.55}
 a{color:var(--navy)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-header{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;padding:56px 0 46px;border-bottom:5px double var(--gold)}
-.kicker{color:var(--gold2);letter-spacing:.18em;font-size:14px;font-weight:bold;text-transform:uppercase}
-h1{font-size:clamp(34px,5vw,54px);margin:8px 0 10px;line-height:1.1}
-.sub{font-style:italic;font-size:20px;opacity:.92;max-width:760px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.btn{display:inline-block;padding:11px 20px;border-radius:4px;text-decoration:none;font-weight:bold;font-size:16px;border:1.5px solid var(--gold);transition:.2s}
-.btn.gold{background:var(--gold);color:#fff}.btn.gold:hover{background:var(--gold2)}
-.btn.ghost{color:#fff}.btn.ghost:hover{background:rgba(255,255,255,.1)}
-nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #e3e0d6}
-nav .wrap{display:flex;gap:22px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
-nav a{text-decoration:none;font-weight:bold;font-size:15px;white-space:nowrap;color:var(--navy)}
-nav a:hover{color:var(--gold)}
-section{padding:46px 0 10px}
-h2{color:var(--navy);font-size:30px;margin:0 0 6px;padding-bottom:6px;border-bottom:2px solid var(--gold)}
-.lead{color:var(--grey);margin:6px 0 22px}
-.grid{display:grid;grid-template-columns:330px 1fr;gap:34px;align-items:start}
-@media(max-width:820px){.grid{grid-template-columns:1fr}}
-.donut-box{text-align:center}
-svg text{font-family:"Times New Roman",serif}
-.seg{cursor:pointer;transition:opacity .2s}
-.seg.dim{opacity:.28}
-.cards{display:grid;gap:14px}
-.card{background:#fff;border:1px solid #e3e0d6;border-left:6px solid var(--c);border-radius:6px;padding:14px 18px;cursor:pointer;transition:box-shadow .2s}
-.card:hover,.card.on{box-shadow:0 4px 18px rgba(31,56,100,.12)}
-.card h3{margin:0;display:flex;justify-content:space-between;color:var(--navy);font-size:20px}
-.card h3 span{color:var(--gold)}
-.card .items{display:none;margin-top:10px}
-.card.on .items{display:block}
-.item{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:6px 0;border-top:1px dashed #e3e0d6;font-size:16px}
-.item b{color:var(--navy)}
-.item i{grid-column:1/3;color:var(--gold);font-size:14.5px}
-table{width:100%;border-collapse:collapse;background:#fff;font-size:16px}
-th{background:var(--navy);color:#fff;text-align:left;padding:9px 10px}
-td{padding:8px 10px;border-bottom:1px solid #e9e6dc}
-tr.sub td{background:var(--mist);font-weight:bold;color:var(--navy)}
-tr.total td{background:var(--navy);color:#fff;font-weight:bold}
-td.m{text-align:center;width:70px}
-td.bench{color:var(--gold);font-style:italic}
-input[type=range]{width:100%;accent-color:var(--gold)}
-.calc{display:grid;grid-template-columns:1fr 330px;gap:30px}
-@media(max-width:820px){.calc{grid-template-columns:1fr}}
-.slider{background:#fff;border:1px solid #e3e0d6;border-radius:6px;padding:10px 14px;margin-bottom:10px}
-.slider label{display:flex;justify-content:space-between;font-size:16px;color:var(--navy);font-weight:bold}
-.result{position:sticky;top:70px;background:var(--navy);color:#fff;border-radius:8px;padding:24px;text-align:center;border:3px solid var(--gold)}
-.score{font-size:64px;font-weight:bold;line-height:1}
-.grade{font-size:42px;color:var(--gold2);font-weight:bold;margin:8px 0}
-.status{font-size:18px;padding:6px 12px;border-radius:4px;display:inline-block;margin-top:6px}
-.pass{background:#2e7d4f}.fail{background:#a33a3a}
-.bar{height:10px;background:rgba(255,255,255,.15);border-radius:5px;overflow:hidden;margin:6px 0 2px}
-.bar div{height:100%;background:var(--gold2);transition:width .25s}
-.mini{display:flex;justify-content:space-between;font-size:14px;opacity:.9}
-.bands{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-.band{flex:1;min-width:120px;background:#fff;border:1px solid #e3e0d6;border-radius:6px;padding:12px;text-align:center}
-.band b{display:block;font-size:30px;color:var(--gold)}
-.rules{counter-reset:r;list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:820px){.rules{grid-template-columns:1fr}}
-.rules li{background:#fff;border:1px solid #e3e0d6;border-radius:6px;padding:12px 16px 12px 52px;position:relative;font-size:16.5px}
-.rules li:before{counter-increment:r;content:counter(r);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;text-align:center;font-weight:bold;line-height:26px;font-size:15px}
-.rules b{color:var(--navy)}
-.bench-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.bg{background:#fff;border:1px solid #e3e0d6;border-top:4px solid var(--gold);border-radius:6px;padding:14px}
-.bg h4{margin:0 0 4px;color:var(--navy);font-size:18px}
-.bg p{margin:0;font-size:15.5px;color:var(--grey)}
-.contact{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;border-radius:10px;padding:34px;text-align:center;border:3px solid var(--gold);margin:30px 0}
-.contact h2{color:#fff;border:none}
-footer{text-align:center;color:var(--grey);font-size:15px;padding:24px 0 40px;border-top:1px solid #e3e0d6}
-.pdf{width:100%;height:860px;border:1px solid #e3e0d6;border-radius:6px;background:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+
+/* scroll progress in tricolour */
+#progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:50;background:linear-gradient(90deg,var(--saffron),var(--white) 50%,var(--green))}
+
+/* hero: three horizontal bands */
+header{position:relative;overflow:hidden;text-align:center;color:var(--navy)}
+.band-s{background:var(--saffron);height:14px}
+.band-g{background:var(--green);height:14px}
+.hero{padding:58px 0 50px;background:
+ radial-gradient(circle at 15% 20%,var(--saffron-t),transparent 40%),
+ radial-gradient(circle at 85% 80%,var(--green-t),transparent 40%),var(--white)}
+.kicker{letter-spacing:.2em;font-size:14px;font-weight:bold;color:var(--saffron);text-transform:uppercase}
+h1{font-size:clamp(34px,5.4vw,58px);margin:10px 0;line-height:1.08}
+h1 .s{color:var(--saffron)} h1 .g{color:var(--green)}
+.sub{font-style:italic;font-size:20px;max-width:780px;margin:0 auto}
+.rotator{height:30px;margin-top:14px;font-weight:bold;font-size:21px;color:var(--green)}
+.rotator span{display:inline-block;animation:fade 2.6s ease-in-out}
+@keyframes fade{0%{opacity:0;transform:translateY(10px)}15%,85%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
+.stats{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:28px 0 6px}
+.stat{min-width:150px;padding:14px 18px;border:2px solid var(--navy);border-radius:10px;background:var(--white)}
+.stat:nth-child(odd){border-color:var(--saffron)} .stat:nth-child(even){border-color:var(--green)}
+.stat b{display:block;font-size:34px;line-height:1}
+.stat span{font-size:14px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:24px}
+.btn{display:inline-block;padding:11px 20px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:16px;border:2px solid var(--navy);transition:transform .15s,box-shadow .15s;cursor:pointer;font-family:inherit;background:var(--white);color:var(--navy)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px var(--navy-t)}
+.btn.s{background:var(--saffron);border-color:var(--saffron);color:var(--white)}
+.btn.g{background:var(--green);border-color:var(--green);color:var(--white)}
+
+nav{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:3px solid transparent;border-image:linear-gradient(90deg,var(--saffron) 33%,var(--white) 33% 66%,var(--green) 66%) 1}
+nav .wrap{display:flex;gap:22px;overflow-x:auto;padding-top:11px;padding-bottom:9px}
+nav a{text-decoration:none;font-weight:bold;font-size:15px;white-space:nowrap;padding-bottom:2px;border-bottom:2px solid transparent}
+nav a.active,nav a:hover{color:var(--saffron);border-color:var(--saffron)}
+
+section{padding:52px 0 8px}
+h2{font-size:31px;margin:0 0 6px;display:flex;align-items:center;gap:12px}
+h2:before{content:"";width:10px;height:32px;border-radius:3px;background:linear-gradient(var(--saffron) 33%,var(--white) 33% 66%,var(--green) 66%);border:1px solid var(--navy)}
+.lead{margin:6px 0 24px;opacity:.85}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+/* donut + tabs */
+.grid{display:grid;grid-template-columns:340px 1fr;gap:34px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.donut-box{text-align:center;position:sticky;top:80px}
+.seg{cursor:pointer;transition:transform .25s,opacity .25s;transform-origin:150px 150px}
+.seg:hover,.seg.on{transform:scale(1.05)}
+.seg.dim{opacity:.35}
+#centerNum{transition:all .3s}
+.legend{display:grid;gap:6px;margin-top:10px;text-align:left;font-size:15px}
+.legend div{display:flex;align-items:center;gap:8px;cursor:pointer}
+.legend i{width:16px;height:16px;border-radius:3px;border:1.5px solid var(--navy);display:inline-block}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{padding:8px 14px;border-radius:24px;border:2px solid var(--navy);background:var(--white);font-family:inherit;font-weight:bold;font-size:15px;color:var(--navy);cursor:pointer}
+.tab.on{background:var(--navy);color:var(--white)}
+.panel{border:2px solid var(--navy);border-radius:10px;overflow:hidden}
+.panel-head{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:bold}
+.panel-body{padding:4px 18px 14px}
+.el{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:10px 0;border-bottom:1px dashed var(--navy-t)}
+.el:last-child{border:none}
+.el .m{font-weight:bold;font-size:20px;color:var(--green)}
+.el .src{grid-column:1/3;font-style:italic;color:var(--saffron);font-size:15px}
+.meter{grid-column:1/3;height:6px;background:var(--navy-t);border-radius:3px;overflow:hidden}
+.meter div{height:100%;width:0;background:linear-gradient(90deg,var(--saffron),var(--green));transition:width .8s}
+
+/* table */
+.tbl-wrap{overflow-x:auto;border:2px solid var(--navy);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{background:var(--navy);color:var(--white);text-align:left;padding:10px}
+td{padding:8px 10px;border-bottom:1px solid var(--navy-t)}
+td.c{font-weight:bold;vertical-align:middle;background:var(--saffron-t)}
+td.m{text-align:center;width:70px;font-weight:bold}
+td.b{color:var(--green);font-style:italic}
+tr.sub td{background:var(--green-t);font-weight:bold}
+tr.total td{background:var(--navy);color:var(--white);font-weight:bold}
+tr.total td.m{background:var(--saffron)}
+tbody tr:not(.sub):not(.total):hover td{background:var(--navy-t)}
+
+/* calculator */
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.calc{display:grid;grid-template-columns:1fr 340px;gap:30px}
+@media(max-width:860px){.calc{grid-template-columns:1fr}}
+.grp{border:2px solid var(--navy);border-radius:10px;padding:6px 14px 10px;margin-bottom:14px}
+.grp h3{margin:8px 0;font-size:19px;display:flex;justify-content:space-between}
+.sl{padding:6px 0}
+.sl label{display:flex;justify-content:space-between;font-size:15.5px;gap:10px}
+input[type=range]{width:100%;accent-color:var(--saffron)}
+.result{position:sticky;top:80px;border:3px solid var(--navy);border-radius:14px;padding:22px;text-align:center;background:var(--white)}
+.result:before{content:"";display:block;height:8px;margin:-22px -22px 16px;border-radius:10px 10px 0 0;background:linear-gradient(90deg,var(--saffron) 33%,var(--white) 33% 66%,var(--green) 66%)}
+.ring{position:relative;width:190px;height:190px;margin:0 auto}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .num b{font-size:58px;line-height:1}
+.grade{font-size:44px;font-weight:bold;color:var(--saffron);margin:6px 0 2px}
+.status{display:inline-block;padding:6px 14px;border-radius:20px;font-weight:bold;color:var(--white)}
+.pass{background:var(--green)} .fail{background:var(--saffron)}
+.cb{margin-top:16px;text-align:left}
+.cb .row{display:flex;justify-content:space-between;font-size:14.5px}
+.cb .bar{height:9px;background:var(--navy-t);border-radius:5px;overflow:hidden;margin:3px 0 8px}
+.cb .bar div{height:100%;transition:width .3s}
+
+/* bands */
+.bandrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:700px){.bandrow{grid-template-columns:repeat(2,1fr)}}
+.bd{border:2px solid var(--navy);border-radius:10px;padding:14px;text-align:center;transition:all .25s}
+.bd b{display:block;font-size:34px}
+.bd.on{background:var(--green);color:var(--white);border-color:var(--green);transform:scale(1.05)}
+.pct{max-width:620px;margin-top:18px}
+
+/* timeline */
+.timeline{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;counter-reset:t}
+@media(max-width:900px){.timeline{grid-template-columns:1fr 1fr}}
+.step{border:2px solid var(--navy);border-radius:10px;padding:12px;text-align:center;font-size:15.5px;position:relative;background:var(--white)}
+.step:before{counter-increment:t;content:counter(t);display:block;margin:0 auto 6px;width:30px;height:30px;border-radius:50%;line-height:30px;font-weight:bold;color:var(--white);background:var(--saffron)}
+.step:nth-child(3n+2):before{background:var(--navy)}
+.step:nth-child(3n):before{background:var(--green)}
+.step.hl{border-color:var(--saffron);background:var(--saffron-t)}
+
+/* rules accordion */
+.acc{border:2px solid var(--navy);border-radius:10px;overflow:hidden}
+.acc details{border-bottom:1px solid var(--navy-t)}
+.acc details:last-child{border:none}
+.acc summary{cursor:pointer;padding:13px 18px;font-weight:bold;list-style:none;display:flex;justify-content:space-between}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:after{content:"+";color:var(--saffron);font-size:22px;line-height:1}
+.acc details[open] summary{background:var(--green-t)}
+.acc details[open] summary:after{content:"−";color:var(--green)}
+.acc p{margin:0;padding:10px 18px 14px}
+
+/* benchmarks */
+.bench{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.flip{perspective:900px;height:150px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip:hover .in,.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--navy);border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:center;text-align:center;background:var(--white)}
+.face h4{margin:0;font-size:20px}
+.face small{color:var(--saffron);margin-top:6px}
+.back{transform:rotateY(180deg);background:var(--green);color:var(--white);border-color:var(--green);font-size:15.5px}
+.note{font-size:15px;margin-top:12px;opacity:.8}
+
+.pdf{width:100%;height:860px;border:2px solid var(--navy);border-radius:10px}
+.contact{margin:46px 0 30px;border-radius:14px;overflow:hidden;border:2px solid var(--navy);text-align:center}
+.contact .mid{padding:34px 20px}
+footer{text-align:center;font-size:15px;padding:22px 0 0}
+footer .tri{height:8px;margin-top:20px;background:linear-gradient(90deg,var(--saffron) 33%,var(--white) 33% 66%,var(--green) 66%)}
+#toTop{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:2px solid var(--navy);background:var(--saffron);color:var(--white);font-size:22px;cursor:pointer;opacity:0;pointer-events:none;transition:.3s}
+#toTop.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="progress"></div>
 
 <header>
- <div class="wrap">
+ <div class="band-s"></div>
+ <div class="hero"><div class="wrap">
   <div class="kicker">AlgoProfessor AI R&amp;D Solutions · Hyderabad</div>
-  <h1>Examination Reform Policy 2026</h1>
-  <div class="sub">Skill-first assessment · Hackathon end-exam · Kaggle · Industry evaluation. A 100-mark framework that assesses students on what they can build, defend and ship.</div>
-  <div class="cta">
-   <a class="btn gold" href="AlgoProfessor_Exam_Reform_Policy_2026.pdf" download>⬇ Download policy (PDF)</a>
-   <a class="btn ghost" href="#calculator">Try the score calculator</a>
-   <a class="btn ghost" href="mailto:ceo@algoprofessor.com?subject=Implementing%20the%20AlgoProfessor%20Examination%20Reform%20Policy">Implement at your university</a>
+  <h1><span class="s">Examination</span> Reform <span class="g">Policy 2026</span></h1>
+  <div class="sub">A 100-mark, skill-first framework that replaces the written end-semester exam. Students are assessed on what they can build, defend and ship.</div>
+  <div class="rotator"><span id="rot">Build</span></div>
+  <div class="stats">
+   <div class="stat"><b data-count="100">0</b><span>marks from demonstrated skill</span></div>
+   <div class="stat"><b data-count="4">0</b><span>assessment components</span></div>
+   <div class="stat"><b data-count="16">0</b><span>graded skill elements</span></div>
+   <div class="stat"><b data-count="24">0</b><span>hour hackathon end-exam</span></div>
   </div>
- </div>
+  <div class="cta">
+   <a class="btn s" href="AlgoProfessor_Exam_Reform_Policy_2026.pdf" download>⬇ Download policy (PDF)</a>
+   <a class="btn" href="#calculator">Try the score calculator</a>
+   <a class="btn g" href="mailto:ceo@algoprofessor.com?subject=Implementing%20the%20AlgoProfessor%20Examination%20Reform%20Policy">Implement at your university</a>
+  </div>
+ </div></div>
+ <div class="band-g"></div>
 </header>
 
-<nav><div class="wrap">
- <a href="#marks">Marks</a><a href="#table">Full table</a><a href="#calculator">Calculator</a><a href="#bands">Leaderboard bands</a><a href="#rules">Rules</a><a href="#benchmarks">Benchmarks</a><a href="#policy">Policy PDF</a><a href="#contact">Contact</a>
+<nav><div class="wrap" id="navlinks">
+ <a href="#marks">Marks</a><a href="#table">Full table</a><a href="#calculator">Calculator</a><a href="#bands">Leaderboard</a><a href="#journey">Semester</a><a href="#rules">Rules</a><a href="#benchmarks">Benchmarks</a><a href="#policy">Policy PDF</a><a href="#contact">Contact</a>
 </div></nav>
 
 <main class="wrap">
 
-<section id="marks">
+<section id="marks" class="reveal">
  <h2>How the 100 marks are split</h2>
- <p class="lead">Click a slice or a card to see what is assessed and which university practice it is adapted from.</p>
+ <p class="lead">Click a slice, a legend entry or a tab to explore each component.</p>
  <div class="grid">
-  <div class="donut-box"><svg id="donut" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Marks split donut chart"></svg></div>
-  <div class="cards" id="cards"></div>
+  <div class="donut-box">
+   <svg id="donut" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Marks split donut chart"></svg>
+   <div class="legend" id="legend"></div>
+  </div>
+  <div>
+   <div class="tabs" id="tabs"></div>
+   <div class="panel" id="panel"></div>
+  </div>
  </div>
 </section>
 
-<section id="table">
+<section id="table" class="reveal">
  <h2>Marks architecture</h2>
  <p class="lead">The complete 100-mark breakdown, as in the signed policy.</p>
- <div style="overflow-x:auto"><table id="tbl"></table></div>
+ <div class="tbl-wrap"><table id="tbl"></table></div>
 </section>
 
-<section id="calculator">
+<section id="calculator" class="reveal">
  <h2>Student score calculator</h2>
- <p class="lead">Move the sliders to see a student's total, UGC grade and pass status. To pass, a student needs at least 40/100 overall <em>and</em> at least 20/50 in Component D.</p>
+ <p class="lead">Pick a profile or move the sliders. To pass, a student needs at least 40/100 overall <em>and</em> at least 20/50 in Component D.</p>
+ <div class="presets">
+  <button class="btn s" data-p="0.95">Topper</button>
+  <button class="btn" data-p="0.65">Average</button>
+  <button class="btn" data-p="0.45">Borderline</button>
+  <button class="btn g" data-p="custom-d">Strong labs, weak hackathon</button>
+  <button class="btn" data-p="0">Reset</button>
+ </div>
  <div class="calc">
   <div id="sliders"></div>
   <div><div class="result">
-   <div style="font-size:15px;letter-spacing:.12em;color:var(--gold2)">TOTAL</div>
-   <div class="score" id="score">0</div><div style="opacity:.8">out of 100</div>
+   <div class="ring">
+    <svg viewBox="0 0 190 190" width="190" height="190">
+     <circle cx="95" cy="95" r="80" fill="none" stroke="rgba(0,0,128,.08)" stroke-width="16"/>
+     <circle id="ringArc" cx="95" cy="95" r="80" fill="none" stroke="#FF9933" stroke-width="16" stroke-linecap="round" stroke-dasharray="502.65" stroke-dashoffset="502.65" style="transition:stroke-dashoffset .4s,stroke .4s"/>
+    </svg>
+    <div class="num"><b id="score">0</b><span>out of 100</span></div>
+   </div>
    <div class="grade" id="grade">F</div>
    <div class="status fail" id="status">Not passed</div>
-   <div id="compbars" style="margin-top:18px;text-align:left"></div>
+   <div class="cb" id="compbars"></div>
   </div></div>
  </div>
 </section>
 
-<section id="bands">
- <h2>Kaggle leaderboard bands (5 marks)</h2>
- <p class="lead">Scored on the final private leaderboard of a department-approved competition.</p>
- <div class="bands">
-  <div class="band"><b>5</b>Top 10%</div><div class="band"><b>4</b>Top 25%</div>
-  <div class="band"><b>3</b>Top 50%</div><div class="band"><b>1</b>Valid submission</div>
+<section id="bands" class="reveal">
+ <h2>Kaggle leaderboard bands</h2>
+ <p class="lead">5 marks, scored on the final private leaderboard of a department-approved competition.</p>
+ <div class="bandrow">
+  <div class="bd" data-b="5"><b>5</b>Top 10%</div><div class="bd" data-b="4"><b>4</b>Top 25%</div>
+  <div class="bd" data-b="3"><b>3</b>Top 50%</div><div class="bd" data-b="1"><b>1</b>Valid submission</div>
  </div>
- <div class="slider" style="margin-top:14px;max-width:560px">
-  <label><span>Your percentile rank (top x%)</span><span id="pctv">15%</span></label>
+ <div class="pct">
+  <label style="display:flex;justify-content:space-between;font-weight:bold"><span>Your rank: top <span id="pctv">15</span>% of the leaderboard</span><span>Band marks: <span id="pctm" style="color:var(--green)">4</span>/5</span></label>
   <input type="range" id="pct" min="1" max="100" value="15">
-  <div>Band marks: <b id="pctm" style="color:var(--gold)">4</b> / 5</div>
  </div>
 </section>
 
-<section id="rules">
+<section id="journey" class="reveal">
+ <h2>How a semester runs</h2>
+ <p class="lead">Skills are built and assessed every week, ending in a product launch instead of a written paper.</p>
+ <div class="timeline">
+  <div class="step">Weekly skill labs &amp; checkpoints</div>
+  <div class="step">Kaggle competitions</div>
+  <div class="step">Industry problem</div>
+  <div class="step">Proposal &amp; milestone</div>
+  <div class="step hl"><b>24-hour hackathon end-exam</b></div>
+  <div class="step">Launch pitch &amp; oral defence</div>
+  <div class="step">Grade (UGC 10-point)</div>
+ </div>
+</section>
+
+<section id="rules" class="reveal">
  <h2>Operating rules</h2>
- <ol class="rules">
-  <li><b>Hackathon end-exam:</b> 24 hours on campus; teams of 3–4; problems released at the start; jury of faculty, one external examiner and one industry expert; individual marks from the oral defence and Git contribution logs.</li>
-  <li><b>Competitions:</b> the department approves the list at semester start; own work only, with forked notebooks credited.</li>
-  <li><b>Leaderboard band:</b> Top 10% = 5 · Top 25% = 4 · Top 50% = 3 · valid submission = 1.</li>
-  <li><b>Mastery re-attempts:</b> a failed competency checkpoint may be re-attempted once; the higher score counts.</li>
-  <li><b>Research fast-track:</b> a project paper accepted at a Scopus-indexed venue earns the full 5 marks for the milestone element.</li>
-  <li><b>Passing &amp; grading:</b> at least 40/100 overall and 20/50 in Component D; UGC 10-point scale.</li>
-  <li><b>AI-tool use:</b> allowed only with a disclosure log of tools, prompts and where output was used; undisclosed use or copied code scores zero for that element.</li>
-  <li><b>Inclusion:</b> extra time and assistive tools for documented needs; free GPU/cloud credits for every student.</li>
- </ol>
-</section>
-
-<section id="benchmarks">
- <h2>Adapted from top universities</h2>
- <p class="lead">Each element is modelled on a proven assessment practice. Universities are named as sources of inspiration only; none is affiliated with or endorses this policy.</p>
- <div class="bench-grid">
-  <div class="bg"><h4>Harvard CS50</h4><p>Weekly problem sets checked against hidden tests; a final project with a README and short demo video.</p></div>
-  <div class="bg"><h4>Olin College</h4><p>Competency-based assessment and Collaborative Design, where students interview users before building.</p></div>
-  <div class="bg"><h4>MIT 2.009</h4><p>Teams build a working alpha prototype and pitch it at a public product-launch event attended by industry guests.</p></div>
-  <div class="bg"><h4>Stanford CS229 / CS230</h4><p>Projects run through proposal, milestone, poster and final report, and aim to be publishable.</p></div>
-  <div class="bg"><h4>University of Waterloo</h4><p>Employers rate each co-op student against a competency framework at the end of the work term.</p></div>
-  <div class="bg"><h4>Aalborg University</h4><p>Problem-based project work examined orally, with students defending their own contribution.</p></div>
-  <div class="bg"><h4>Oxford / Cambridge</h4><p>Tutorial-style viva: students must explain and defend their own reasoning.</p></div>
-  <div class="bg"><h4>Responsible AI</h4><p>Model cards and the NIST AI Risk Management Framework guide the bias, privacy and safety review.</p></div>
+ <p class="lead">Click a rule to expand it.</p>
+ <div class="acc">
+  <details open><summary>1. Hackathon end-exam</summary><p>24 hours on campus; teams of 3–4; problems released at the start; jury of faculty, one external examiner and one industry expert; individual marks from the oral defence and Git contribution logs.</p></details>
+  <details><summary>2. Competitions</summary><p>The department approves the list at semester start. Work must be the student's own, with forked notebooks credited.</p></details>
+  <details><summary>3. Leaderboard band</summary><p>Top 10% = 5 · Top 25% = 4 · Top 50% = 3 · valid submission = 1.</p></details>
+  <details><summary>4. Mastery re-attempts</summary><p>A failed competency checkpoint may be re-attempted once; the higher score counts.</p></details>
+  <details><summary>5. Research fast-track</summary><p>A project paper accepted at a Scopus-indexed venue earns the full 5 marks for the milestone element.</p></details>
+  <details><summary>6. Passing &amp; grading</summary><p>At least 40/100 overall and 20/50 in Component D. UGC 10-point scale: O ≥ 90 · A+ 80–89 · A 70–79 · B+ 60–69 · B 55–59 · C 50–54 · P 40–49 · F &lt; 40.</p></details>
+  <details><summary>7. AI-tool use</summary><p>Allowed only with a disclosure log of tools, prompts and where output was used. Undisclosed use or copied code scores zero for that element.</p></details>
+  <details><summary>8. Inclusion</summary><p>Extra time and assistive tools for documented needs; free GPU/cloud credits for every student.</p></details>
  </div>
 </section>
 
-<section id="policy">
+<section id="benchmarks" class="reveal">
+ <h2>Adapted from top universities</h2>
+ <p class="lead">Hover or tap a card to see the practice behind each element.</p>
+ <div class="bench" id="bench"></div>
+ <p class="note">Universities are named as sources of inspiration only. None is affiliated with or endorses this policy.</p>
+</section>
+
+<section id="policy" class="reveal">
  <h2>The one-page policy</h2>
- <p class="lead">Typeset in LaTeX (Times New Roman, navy <code>#1F3864</code> and gold <code>#B8860B</code>).</p>
+ <p class="lead">Typeset in LaTeX, Times New Roman, A4.</p>
  <object class="pdf" data="AlgoProfessor_Exam_Reform_Policy_2026.pdf" type="application/pdf">
   <p>Your browser can't show the PDF here. <a href="AlgoProfessor_Exam_Reform_Policy_2026.pdf">Download it instead.</a></p>
  </object>
 </section>
 
-<div class="contact" id="contact">
- <h2>Implement this framework at your university</h2>
- <p style="font-size:19px;max-width:700px;margin:8px auto 18px">Universities and colleges that want to adopt it, pilot it in one department, or adapt it to their regulations are welcome to get in touch.</p>
- <a class="btn gold" style="font-size:19px" href="mailto:ceo@algoprofessor.com?subject=Implementing%20the%20AlgoProfessor%20Examination%20Reform%20Policy">✉ ceo@algoprofessor.com</a>
+<div class="contact reveal" id="contact">
+ <div class="band-s"></div>
+ <div class="mid">
+  <h2 style="justify-content:center">Implement this framework at your university</h2>
+  <p style="font-size:19px;max-width:700px;margin:8px auto 20px">Universities and colleges that want to adopt it, pilot it in one department, or adapt it to their regulations are welcome to get in touch.</p>
+  <a class="btn s" style="font-size:19px" href="mailto:ceo@algoprofessor.com?subject=Implementing%20the%20AlgoProfessor%20Examination%20Reform%20Policy">✉ ceo@algoprofessor.com</a>
+ </div>
+ <div class="band-g"></div>
 </div>
 
 </main>
 
 <footer>
- <b style="color:var(--navy)">Dr S Satyanarayana</b> Ph.D., PDF(AI), FARSC · Founder, CEO &amp; Chief Agentic AI Scientist, AlgoProfessor<br>
+ <b>Dr S Satyanarayana</b> Ph.D., PDF(AI), FARSC · Founder, CEO &amp; Chief Agentic AI Scientist, AlgoProfessor<br>
  <a href="https://www.algoprofessor.com">www.algoprofessor.com</a> · Policy Ref AP/EXR/2026/02 · Effective Academic Year 2027–28
+ <div class="tri"></div>
 </footer>
+<button id="toTop" aria-label="Back to top">↑</button>
 
 <script>
+/* Component colours: flag palette only */
 const DATA=[
- {k:"A",name:"Skill Mastery Labs",c:"#1F3864",items:[
+ {k:"A",name:"Skill Mastery Labs",short:"Skill Labs",c:"#FF9933",t:"#000080",items:[
   ["Weekly skill problem sets, auto-graded with hidden tests",8,"Harvard CS50 problem sets"],
   ["Competency checkpoints, mastery-based, re-attempt allowed",7,"Olin College competency assessment"],
   ["Live coding & debugging practical (open tools)",5,"Industry technical interview"],
   ["Code-explain viva: defend your own code",5,"Oxford / Cambridge tutorial viva"]]},
- {k:"B",name:"Kaggle & Open Competitions",c:"#4A6FA5",items:[
+ {k:"B",name:"Kaggle & Open Competitions",short:"Kaggle",c:"#FFFFFF",t:"#000080",items:[
   ["Valid submissions in ≥ 2 approved competitions",5,"Kaggle / Zindi / AIcrowd"],
   ["Leaderboard percentile band",5,"Private leaderboard"],
   ["Public notebook / technical write-up",5,"Open-science peer review"]]},
- {k:"C",name:"Industry Skill Evaluation",c:"#8FA4C8",items:[
+ {k:"C",name:"Industry Skill Evaluation",short:"Industry",c:"#000080",t:"#FFFFFF",items:[
   ["Live industry problem or mini-internship, rated by employer on a competency rubric",6,"U. Waterloo co-op employer evaluation"],
   ["Reflective learning log & skill self-assessment",4,"Waterloo Future Ready Talent Framework"]]},
- {k:"D",name:"End-Semester Hackathon & Product Development",c:"#B8860B",items:[
+ {k:"D",name:"End-Semester Hackathon & Product Development",short:"Hackathon",c:"#138808",t:"#FFFFFF",items:[
   ["Proposal & mid-semester milestone report",5,"Stanford CS229 / CS230 projects"],
   ["Problem framing & user validation (interviews, data)",5,"Olin Collaborative Design; MIT 2.009"],
   ["Working prototype / MVP: live demo",15,"MIT 2.009 alpha prototype"],
@@ -222,54 +349,98 @@ const DATA=[
   ["Individual oral defence on the team project",7,"Aalborg University PBL group exam"]]}
 ];
 DATA.forEach(d=>d.total=d.items.reduce((s,i)=>s+i[1],0));
-const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const $=id=>document.getElementById(id);
 
-/* donut */
-const svg=document.getElementById("donut"),R=120,r=72,cx=150,cy=150;let a0=-Math.PI/2;
-function arc(a1,a2){const p=(R1,a)=>[cx+R1*Math.cos(a),cy+R1*Math.sin(a)],L=a2-a1>Math.PI?1:0,
+/* ---- donut ---- */
+const R=125,r=74,cx=150,cy=150;
+function arc(a1,a2){const p=(q,a)=>[cx+q*Math.cos(a),cy+q*Math.sin(a)],L=a2-a1>Math.PI?1:0,
  [x1,y1]=p(R,a1),[x2,y2]=p(R,a2),[x3,y3]=p(r,a2),[x4,y4]=p(r,a1);
  return `M${x1} ${y1}A${R} ${R} 0 ${L} 1 ${x2} ${y2}L${x3} ${y3}A${r} ${r} 0 ${L} 0 ${x4} ${y4}Z`;}
-let html="";DATA.forEach((d,i)=>{const a1=a0+d.total/100*2*Math.PI,m=(a0+a1)/2;
- html+=`<path class="seg" data-i="${i}" d="${arc(a0+.012,a1-.012)}" fill="${d.c}"><title>${d.k}. ${esc(d.name)}: ${d.total} marks</title></path>`;
- html+=`<text x="${cx+(R+r)/2*Math.cos(m)}" y="${cy+(R+r)/2*Math.sin(m)+6}" text-anchor="middle" fill="#fff" font-weight="bold" font-size="17" pointer-events="none">${d.total}</text>`;a0=a1;});
-html+=`<text x="150" y="146" text-anchor="middle" font-size="40" font-weight="bold" fill="#1F3864">100</text><text x="150" y="172" text-anchor="middle" font-size="15" fill="#B8860B">MARKS</text>`;
-svg.innerHTML=html;
+function drawDonut(f){let a0=-Math.PI/2,h="";
+ DATA.forEach((d,i)=>{const a1=a0+d.total/100*2*Math.PI*f,m=(a0+a1)/2;
+  h+=`<path class="seg" data-i="${i}" d="${arc(a0,a1)}" fill="${d.c}" stroke="#000080" stroke-width="2"><title>${d.k}. ${esc(d.name)}: ${d.total} marks</title></path>`;
+  if(f===1)h+=`<text x="${cx+(R+r)/2*Math.cos(m)}" y="${cy+(R+r)/2*Math.sin(m)+6}" text-anchor="middle" fill="${d.t}" font-weight="bold" font-size="18" pointer-events="none">${d.total}</text>`;a0=a1;});
+ h+=`<circle cx="150" cy="150" r="${r-2}" fill="#FFFFFF"/><text id="centerNum" x="150" y="148" text-anchor="middle" font-size="42" font-weight="bold" fill="#000080">100</text><text id="centerLbl" x="150" y="175" text-anchor="middle" font-size="15" fill="#FF9933">MARKS</text>`;
+ $("donut").innerHTML=h;
+ document.querySelectorAll(".seg").forEach(s=>s.addEventListener("click",()=>show(+s.dataset.i)));}
+let t0=null;function anim(ts){if(!t0)t0=ts;const f=Math.min(1,(ts-t0)/900),e=1-Math.pow(1-f,3);drawDonut(e);if(f<1)requestAnimationFrame(anim);else show(cur,true);}
+$("legend").innerHTML=DATA.map((d,i)=>`<div data-i="${i}"><i style="background:${d.c}"></i>${d.k}. ${esc(d.name)} <b style="margin-left:auto">${d.total}</b></div>`).join("");
+document.querySelectorAll("#legend div").forEach(x=>x.addEventListener("click",()=>show(+x.dataset.i)));
+$("tabs").innerHTML=DATA.map((d,i)=>`<button class="tab" data-i="${i}">${d.k}. ${d.short}</button>`).join("");
+document.querySelectorAll(".tab").forEach(x=>x.addEventListener("click",()=>show(+x.dataset.i)));
+let cur=3;
+function show(i,init){cur=i;const d=DATA[i];
+ document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",+t.dataset.i===i));
+ document.querySelectorAll(".seg").forEach(s=>{s.classList.toggle("on",+s.dataset.i===i);s.classList.toggle("dim",+s.dataset.i!==i);});
+ if($("centerNum")){$("centerNum").textContent=d.total;$("centerLbl").textContent="COMPONENT "+d.k;}
+ $("panel").style.borderColor=d.c==="#FFFFFF"?"#000080":d.c;
+ $("panel").innerHTML=`<div class="panel-head" style="background:${d.c};color:${d.t};${d.c==="#FFFFFF"?"border-bottom:2px solid #000080":""}"><span>${d.k}. ${esc(d.name)}</span><span>${d.total} marks</span></div>
+  <div class="panel-body">${d.items.map(t=>`<div class="el"><span>${esc(t[0])}</span><span class="m">${t[1]}</span><div class="meter"><div data-w="${t[1]/15*100}"></div></div><span class="src">Adapted from: ${esc(t[2])}</span></div>`).join("")}</div>`;
+ requestAnimationFrame(()=>document.querySelectorAll(".meter div").forEach(m=>m.style.width=m.dataset.w+"%"));}
+show(3);
 
-/* cards */
-const cards=document.getElementById("cards");
-cards.innerHTML=DATA.map((d,i)=>`<div class="card" data-i="${i}" style="--c:${d.c}"><h3>${d.k}. ${esc(d.name)}<span>${d.total}</span></h3>
- <div class="items">${d.items.map(t=>`<div class="item"><span>${esc(t[0])}</span><b>${t[1]}</b><i>Adapted from: ${esc(t[2])}</i></div>`).join("")}</div></div>`).join("");
-function select(i){document.querySelectorAll(".card").forEach(c=>{const me=+c.dataset.i===i;c.classList.toggle("on",me&&!c.classList.contains("on"));});
- const on=document.querySelector(".card.on");document.querySelectorAll(".seg").forEach(s=>s.classList.toggle("dim",!!on&&+s.dataset.i!==+on.dataset.i));}
-document.querySelectorAll(".card,.seg").forEach(el=>el.addEventListener("click",()=>select(+el.dataset.i)));
-
-/* table */
-let t="<tr><th>Component</th><th>Assessment element</th><th>Marks</th><th>Adapted from</th></tr>";
-DATA.forEach(d=>{d.items.forEach((it,j)=>{t+=`<tr>${j===0?`<td rowspan="${d.items.length}" style="background:var(--cream);color:var(--navy);font-weight:bold;vertical-align:middle">${d.k}. ${esc(d.name)}</td>`:""}<td>${esc(it[0])}</td><td class="m">${it[1]}</td><td class="bench">${esc(it[2])}</td></tr>`});
+/* ---- table ---- */
+let t="<thead><tr><th>Component</th><th>Assessment element</th><th>Marks</th><th>Adapted from</th></tr></thead><tbody>";
+DATA.forEach(d=>{d.items.forEach((it,j)=>{t+=`<tr>${j===0?`<td class="c" rowspan="${d.items.length}" style="border-left:8px solid ${d.c==="#FFFFFF"?"#000080":d.c}">${d.k}. ${esc(d.name)}</td>`:""}<td>${esc(it[0])}</td><td class="m">${it[1]}</td><td class="b">${esc(it[2])}</td></tr>`});
  t+=`<tr class="sub"><td colspan="2" style="text-align:right">Sub-total ${d.k}</td><td class="m">${d.total}</td><td></td></tr>`;});
-t+=`<tr class="total"><td colspan="2" style="text-align:right">GRAND TOTAL</td><td class="m" style="background:var(--gold)">100</td><td>Replaces the written exam</td></tr>`;
-document.getElementById("tbl").innerHTML=t;
+t+=`<tr class="total"><td colspan="2" style="text-align:right">GRAND TOTAL</td><td class="m">100</td><td>Replaces the written exam</td></tr></tbody>`;
+$("tbl").innerHTML=t;
 
-/* calculator */
-const sl=document.getElementById("sliders");
-sl.innerHTML=DATA.map((d,i)=>`<h3 style="color:var(--navy);margin:14px 0 6px">${d.k}. ${esc(d.name)} <span style="color:var(--gold)">(/${d.total})</span></h3>`+
- d.items.map((it,j)=>{const v=Math.round(it[1]*0.6);return `<div class="slider"><label><span>${esc(it[0])}</span><span><output id="o${i}_${j}">${v}</output> / ${it[1]}</span></label><input type="range" min="0" max="${it[1]}" value="${v}" data-i="${i}" data-j="${j}"></div>`}).join("")).join("");
+/* ---- calculator ---- */
+$("sliders").innerHTML=DATA.map((d,i)=>`<div class="grp" style="border-color:${d.c==="#FFFFFF"?"#000080":d.c}"><h3><span>${d.k}. ${esc(d.name)}</span><span id="g${i}" style="color:var(--green)">0/${d.total}</span></h3>`+
+ d.items.map((it,j)=>`<div class="sl"><label><span>${esc(it[0])}</span><span><output id="o${i}_${j}">0</output>/${it[1]}</span></label><input type="range" min="0" max="${it[1]}" value="0" data-i="${i}" data-j="${j}"></div>`).join("")+"</div>").join("");
 const grade=s=>s>=90?"O":s>=80?"A+":s>=70?"A":s>=60?"B+":s>=55?"B":s>=50?"C":s>=40?"P":"F";
 function calc(){const comp=DATA.map(()=>0);
- sl.querySelectorAll("input").forEach(x=>{comp[+x.dataset.i]+= +x.value;document.getElementById(`o${x.dataset.i}_${x.dataset.j}`).textContent=x.value;});
+ document.querySelectorAll("#sliders input").forEach(x=>{comp[+x.dataset.i]+= +x.value;$(`o${x.dataset.i}_${x.dataset.j}`).textContent=x.value;});
+ comp.forEach((v,i)=>$("g"+i).textContent=v+"/"+DATA[i].total);
  const tot=comp.reduce((a,b)=>a+b,0),pass=tot>=40&&comp[3]>=20;
- document.getElementById("score").textContent=tot;
- document.getElementById("grade").textContent=pass?grade(tot):"F";
- const st=document.getElementById("status");st.className="status "+(pass?"pass":"fail");
- st.textContent=pass?"Passed":(comp[3]<20&&tot>=40?"Not passed: below 20/50 in D":"Not passed");
- document.getElementById("compbars").innerHTML=DATA.map((d,i)=>`<div class="mini"><span>${d.k}. ${["Skill Labs","Kaggle","Industry","Hackathon"][i]}</span><span>${comp[i]} / ${d.total}</span></div><div class="bar"><div style="width:${comp[i]/d.total*100}%"></div></div>`).join("");}
-sl.addEventListener("input",calc);calc();
+ $("score").textContent=tot;
+ $("ringArc").style.strokeDashoffset=502.65*(1-tot/100);
+ $("ringArc").style.stroke=pass?"#138808":"#FF9933";
+ $("grade").textContent=pass?grade(tot):"F";
+ const st=$("status");st.className="status "+(pass?"pass":"fail");
+ st.textContent=pass?"Passed":(tot>=40?"Not passed: below 20/50 in D":"Not passed");
+ $("compbars").innerHTML=DATA.map((d,i)=>`<div class="row"><span>${d.k}. ${d.short}</span><span>${comp[i]}/${d.total}</span></div><div class="bar" style="border:1px solid #000080"><div style="width:${comp[i]/d.total*100}%;background:${d.c==="#FFFFFF"?"#000080":d.c}"></div></div>`).join("");}
+$("sliders").addEventListener("input",calc);
+function preset(p){document.querySelectorAll("#sliders input").forEach(x=>{const mx=+x.max,i=+x.dataset.i;
+ let f=p==="custom-d"?(i===3?0.35:0.9):+p;x.value=Math.round(mx*f);});calc();}
+document.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>preset(b.dataset.p)));
+preset(0.65);
 
-/* bands */
-const pct=document.getElementById("pct");
-function band(){const p=+pct.value;document.getElementById("pctv").textContent=p+"%";
- document.getElementById("pctm").textContent=p<=10?5:p<=25?4:p<=50?3:1;}
-pct.addEventListener("input",band);band();
+/* ---- bands ---- */
+function band(){const p=+$("pct").value,b=p<=10?5:p<=25?4:p<=50?3:1;$("pctv").textContent=p;$("pctm").textContent=b;
+ document.querySelectorAll(".bd").forEach(x=>x.classList.toggle("on",+x.dataset.b===b));}
+$("pct").addEventListener("input",band);band();
+
+/* ---- benchmarks ---- */
+const B=[["Harvard CS50","Skill labs · engineering quality","Weekly problem sets checked against hidden tests; a final project with a README and short demo video."],
+ ["Olin College","Checkpoints · user validation","Competency-based assessment, and Collaborative Design where students interview users before building."],
+ ["MIT 2.009","Prototype · launch pitch","Teams build a working alpha prototype and pitch it at a public product-launch event with industry guests."],
+ ["Stanford CS229 / CS230","Proposal · milestone","Projects run through proposal, milestone, poster and final report, and aim to be publishable."],
+ ["University of Waterloo","Industry evaluation","Employers rate each co-op student against a competency framework at the end of the work term."],
+ ["Aalborg University","Individual oral defence","Problem-based project work examined orally, with students defending their own contribution."],
+ ["Oxford / Cambridge","Code-explain viva","Tutorial-style questioning: students explain and defend their own reasoning."],
+ ["Responsible AI","Bias, privacy, safety","Model cards and the NIST AI Risk Management Framework guide the review."]];
+$("bench").innerHTML=B.map(b=>`<div class="flip"><div class="in"><div class="face"><h4>${b[0]}</h4><small>${b[1]}</small></div><div class="face back">${b[2]}</div></div></div>`).join("");
+document.querySelectorAll(".flip").forEach(f=>f.addEventListener("click",()=>f.classList.toggle("on")));
+
+/* ---- hero rotator & counters ---- */
+const words=["Build","Defend","Ship","Compete","Launch"];let wi=0;
+setInterval(()=>{wi=(wi+1)%words.length;const s=$("rot");s.textContent=words[wi];s.style.animation="none";void s.offsetWidth;s.style.animation="";},2600);
+function countUp(el){const n=+el.dataset.count,t0=performance.now();(function f(ts){const p=Math.min(1,(ts-t0)/1200);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);})(t0);}
+
+/* ---- scroll effects ---- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");
+ if(e.target.id==="marks"&&!t0)requestAnimationFrame(anim);io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(x=>io.observe(x));
+document.querySelectorAll("[data-count]").forEach(countUp);
+const links=[...document.querySelectorAll("#navlinks a")];
+addEventListener("scroll",()=>{const h=document.documentElement,sc=h.scrollTop/(h.scrollHeight-h.clientHeight);
+ $("progress").style.width=(sc*100)+"%";$("toTop").classList.toggle("show",h.scrollTop>600);
+ let curId="";document.querySelectorAll("main section, #contact").forEach(s=>{if(s.getBoundingClientRect().top<120)curId=s.id;});
+ links.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+curId));});
+$("toTop").addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
 </script>
 </body>
 </html>
