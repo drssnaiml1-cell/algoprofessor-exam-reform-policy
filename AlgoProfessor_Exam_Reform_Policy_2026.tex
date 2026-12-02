@@ -1,0 +1,111 @@
+% =====================================================================
+%  AlgoProfessor Examination Reform Policy 2026 -- 100-Mark Framework (v2)
+%  Skill-first assessment benchmarked on top-ranked universities
+%  One page, A4, Times New Roman (mathptmx), navy-and-gold palette
+%  Compile: pdflatex AlgoProfessor_Exam_Reform_Policy_2026.tex
+% =====================================================================
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=1.3cm,bottom=1.1cm,left=1.6cm,right=1.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}                 % Times New Roman
+\usepackage[table]{xcolor}
+\usepackage{tabularx,multirow,array,enumitem,titlesec}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------- Colour codes ----------------------------------------
+\definecolor{APNavy}{HTML}{1F3864}    % primary navy
+\definecolor{APGold}{HTML}{B8860B}    % dark goldenrod accent
+\definecolor{APCream}{HTML}{F3ECD9}   % component cell fill
+\definecolor{APMist}{HTML}{E4E9F2}    % sub-total row fill
+\definecolor{APGrey}{HTML}{444444}    % meta text
+\arrayrulecolor{APNavy!45}
+
+% ---------------- Styles ------------------------------------------------
+\titleformat{\section}{\color{APNavy}\large\bfseries}{}{0pt}{}[{\color{APGold}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{5pt}{3pt}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\lead}[1]{\textcolor{APNavy}{\bfseries #1}}
+\newcommand{\bench}[1]{\textcolor{APGold!80!black}{\itshape #1}}
+\newcommand{\comp}[2]{\multirow{-#1}{=}{\cellcolor{APCream}\textcolor{APNavy}{\bfseries #2}}}
+\newcommand{\subt}[2]{\rowcolor{APMist}\multicolumn{2}{|r|}{\textcolor{APNavy}{\bfseries #1}} & \textcolor{APNavy}{\bfseries #2} & \\ \hline}
+
+\begin{document}
+
+% ---------------- Header ------------------------------------------------
+\begin{center}
+{\color{APGold}\small\bfseries ALGOPROFESSOR AI R\&D SOLUTIONS \,$\cdot$\, HYDERABAD}\\[2pt]
+{\color{APNavy}\fontsize{20}{23}\selectfont\bfseries Examination Reform Policy 2026}\\[2pt]
+{\color{APNavy}\itshape Skill-First Assessment $\cdot$ Hackathon End-Exam $\cdot$ Kaggle $\cdot$ Industry Evaluation --- 100-Mark Framework}\\[-3pt]
+{\color{APGold}\rule{\linewidth}{1.4pt}}\\[-8.5pt]
+{\color{APGold}\rule{\linewidth}{0.4pt}}\\[1pt]
+{\color{APGrey}\footnotesize Policy Ref: AP/EXR/2026/02 \quad$\cdot$\quad Effective: Academic Year 2027--28 \quad$\cdot$\quad Applies to: UG/PG AI, ML \& Data Science programmes}
+\end{center}
+\vspace{-8pt}
+
+% ---------------- 1. Intent ---------------------------------------------
+\section{1. Policy Intent}
+{\small Students are assessed on what they can \emph{build, defend and ship}. The written end-semester exam is replaced by a
+product hackathon; 100\% of marks come from demonstrated skill. Each element is adapted from a proven practice at a
+top-ranked university (gold text), and aligned with NEP~2020 and NBA/NAAC outcome-based attainment.}
+
+% ---------------- 2. Marks table -----------------------------------------
+\section{2. Marks Architecture (100 Marks)}
+{\footnotesize
+\begin{tabularx}{\linewidth}{|L{2.75cm}|X|C{0.95cm}|L{4.35cm}|}
+\hline
+\rowcolor{APNavy}\textcolor{white}{\bfseries Component} & \textcolor{white}{\bfseries Assessment Element} &
+\textcolor{white}{\bfseries Marks} & \textcolor{white}{\bfseries Adapted From}\\ \hline
+\cellcolor{APCream} & Weekly skill problem sets, auto-graded with hidden tests & 8 & \bench{Harvard CS50 problem sets}\\ \cline{2-4}
+\cellcolor{APCream} & Competency checkpoints, mastery-based, re-attempt allowed & 7 & \bench{Olin College competency assessment}\\ \cline{2-4}
+\cellcolor{APCream} & Live coding \& debugging practical (open tools) & 5 & \bench{Industry technical interview}\\ \cline{2-4}
+\comp{4}{A. Skill Mastery Labs} & Code-explain viva: defend your own code & 5 & \bench{Oxford / Cambridge tutorial viva}\\ \hline
+\subt{Sub-total A}{25}
+\cellcolor{APCream} & Valid submissions in $\geq 2$ approved competitions & 5 & \bench{Kaggle / Zindi / AIcrowd}\\ \cline{2-4}
+\cellcolor{APCream} & Leaderboard percentile band (Rule 3) & 5 & \bench{Private leaderboard}\\ \cline{2-4}
+\comp{3}{B. Kaggle \& Open Competitions} & Public notebook / technical write-up & 5 & \bench{Open-science peer review}\\ \hline
+\subt{Sub-total B}{15}
+\cellcolor{APCream} & Live industry problem or mini-internship, rated by employer on a competency rubric & 6 & \bench{U.~Waterloo co-op employer evaluation}\\ \cline{2-4}
+\comp{2}{C. Industry Skill Evaluation} & Reflective learning log \& skill self-assessment & 4 & \bench{Waterloo Future Ready Talent Framework}\\ \hline
+\subt{Sub-total C}{10}
+\cellcolor{APCream} & Proposal \& mid-semester milestone report & 5 & \bench{Stanford CS229 / CS230 projects}\\ \cline{2-4}
+\cellcolor{APCream} & Problem framing \& user validation (interviews, data) & 5 & \bench{Olin Collaborative Design; MIT 2.009}\\ \cline{2-4}
+\cellcolor{APCream} & Working prototype / MVP: live demo & 15 & \bench{MIT 2.009 alpha prototype}\\ \cline{2-4}
+\cellcolor{APCream} & Engineering quality: tests, CI, deployment, README & 8 & \bench{CS50 final project + DevOps practice}\\ \cline{2-4}
+\cellcolor{APCream} & Responsible-AI review: bias, privacy, safety, model card & 5 & \bench{Model cards; NIST AI RMF}\\ \cline{2-4}
+\cellcolor{APCream} & Product-launch pitch \& product sheet to industry jury & 5 & \bench{MIT 2.009 Prototype Launch}\\ \cline{2-4}
+\comp{7}{D. End-Semester Hackathon \& Product Development} & Individual oral defence on the team project & 7 & \bench{Aalborg University PBL group exam}\\ \hline
+\subt{Sub-total D}{50}
+\rowcolor{APNavy}\multicolumn{2}{|r|}{\textcolor{white}{\bfseries GRAND TOTAL}} &
+\cellcolor{APGold}\textcolor{white}{\bfseries 100} & \textcolor{white}{\bfseries Replaces the written exam}\\ \hline
+\end{tabularx}}
+
+% ---------------- 3. Rules ------------------------------------------------
+\section{3. Operating Rules}
+{\small
+\begin{enumerate}[leftmargin=1.3em,itemsep=0.5pt,topsep=0pt,parsep=0pt,label=\textcolor{APNavy}{\bfseries\arabic*.}]
+\item \lead{Hackathon end-exam:} 24-hour on campus; teams of 3--4; problems released at the start; jury of faculty,
+      one external examiner and one industry expert; individual marks from oral defence and Git contribution logs.
+\item \lead{Competitions:} department approves the list at semester start; own work only, forked notebooks credited.
+\item \lead{Leaderboard band (5 marks):} Top 10\% = 5 $\cdot$ Top 25\% = 4 $\cdot$ Top 50\% = 3 $\cdot$ Valid submission = 1.
+\item \lead{Mastery re-attempts:} a failed competency checkpoint may be re-attempted once; the higher score counts.
+\item \lead{Research fast-track:} a project paper accepted at a Scopus-indexed venue earns the full 5 marks for the milestone element.
+\item \lead{Passing \& grading:} minimum 40/100 overall and 20/50 in Component D; UGC 10-point scale ---
+      O $\geq$ 90 $\cdot$ A+ 80--89 $\cdot$ A 70--79 $\cdot$ B+ 60--69 $\cdot$ B 55--59 $\cdot$ C 50--54 $\cdot$ P 40--49 $\cdot$ F $<$ 40.
+\item \lead{AI-tool use:} allowed only with a disclosure log of tools, prompts and where output was used;
+      undisclosed use or copied code scores zero for that element.
+\item \lead{Inclusion:} extra time and assistive tools for documented needs; free GPU/cloud credits for every student.
+\end{enumerate}}
+
+% ---------------- Approval -------------------------------------------------
+\vfill
+{\color{APGold}\rule{\linewidth}{0.8pt}}\\[-4pt]
+\begin{center}\small
+\lead{Approved by:} Dr S Satyanarayana Ph.D., PDF(AI), FARSC --- Founder, CEO \& Chief Agentic AI Scientist, AlgoProfessor\\
+\textcolor{APGrey}{\href{mailto:ceo@algoprofessor.com}{ceo@algoprofessor.com} \,$\cdot$\, \href{https://www.algoprofessor.com}{www.algoprofessor.com}}
+\end{center}
+
+\end{document}
