@@ -1,0 +1,827 @@
+% =====================================================================
+%  AlgoProfessor Education Policy Compendium 2026
+%  Dr. S. Satyanarayana Policy Consulting
+%  Policies I-IV, the Three-Layer Teaching Mechanism and Curriculum Development
+%  Times New Roman (mathptmx) · A4 · navy-and-gold palette · TikZ/pgfplots diagrams
+%  Compile three times: pdflatex AlgoProfessor_Education_Policy_Compendium_2026.tex
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=2.3cm,bottom=2.2cm,left=2.2cm,right=2.2cm,headheight=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}                       % Times New Roman
+\usepackage[table]{xcolor}
+\usepackage{graphicx,tabularx,longtable,multirow,array,booktabs}
+\usepackage{enumitem,titlesec,fancyhdr,lastpage,tocloft,needspace,amssymb}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,shadows,decorations.pathmorphing,fit,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+% ---------------- Colour codes ----------------------------------------
+\definecolor{APNavy}{HTML}{1F3864}
+\definecolor{APGold}{HTML}{B8860B}
+\definecolor{APCream}{HTML}{F3ECD9}
+\definecolor{APMist}{HTML}{E4E9F2}
+\definecolor{APGrey}{HTML}{444444}
+\definecolor{APSky}{HTML}{4A6FA5}
+\definecolor{APGreen}{HTML}{2E7D4F}
+\definecolor{APRust}{HTML}{A0522D}
+\arrayrulecolor{APNavy!45}
+\colorlet{CycA}{APNavy!75}\colorlet{CycB}{APGold!80!black}\colorlet{CycC}{APSky!80!black}
+
+% ---------------- Headings ----------------------------------------------
+\titleformat{\part}[display]{\Needspace{20\baselineskip}\centering\color{APNavy}}{\large\color{APGold}\bfseries PART \thepart}{4pt}{\Huge\bfseries}[{\color{APGold}\titlerule[1.2pt]}]
+\titleformat{\section}{\Needspace{9\baselineskip}\color{APNavy}\Large\bfseries}{\thesection.}{0.6em}{}[{\color{APGold}\titlerule[1pt]}]
+\titleformat{\subsection}{\Needspace{6\baselineskip}\color{APNavy}\large\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\color{APGold!85!black}\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{16pt}{8pt}
+\titlespacing*{\subsection}{0pt}{11pt}{5pt}
+\renewcommand{\thepart}{\Roman{part}}
+\setcounter{tocdepth}{1}
+
+\renewcommand{\cftpartfont}{\bfseries\color{APGold!85!black}}
+\renewcommand{\cftpartpagefont}{\bfseries\color{APGold!85!black}}
+\renewcommand{\cftsecfont}{\bfseries\color{APNavy}}
+\renewcommand{\cftsecpagefont}{\bfseries\color{APNavy}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{3pt}
+\setlength{\cftbeforepartskip}{9pt}
+\renewcommand{\contentsname}{\color{APNavy}Contents}
+
+% ---------------- Header / footer ----------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\raisebox{-0.25\height}{\includegraphics[height=20pt]{../assets/algoprofessor-logo.png}}\hspace{6pt}\color{APNavy}\small\bfseries Education Policy Compendium 2026}
+\fancyhead[R]{\color{APGrey}\small Dr.\ S.\ Satyanarayana Policy Consulting}
+\fancyfoot[L]{\color{APGrey}\footnotesize policies.algoprofessor.com \,$\cdot$\, ceo@algoprofessor.com}
+\fancyfoot[R]{\color{APNavy}\footnotesize Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrule}{{\color{APGold}\hrule height 0.8pt width\headwidth}}
+\renewcommand{\footrule}{{\color{APGold}\hrule height 0.4pt width\headwidth}}
+\fancypagestyle{plain}{}
+
+% ---------------- Body ---------------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.25}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.5em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\hdr}[1]{\textcolor{white}{\bfseries #1}}
+\newcommand{\link}[2]{\href{#1}{\textcolor{APNavy}{\underline{#2}}}}
+
+\newtcolorbox{keybox}[1][]{colback=APCream,colframe=APGold,boxrule=0.8pt,arc=2pt,left=8pt,right=8pt,top=5pt,bottom=5pt,
+  fonttitle=\bfseries,coltitle=APNavy,colbacktitle=APCream,title={#1},attach title to upper,after title={\enspace}}
+\newtcolorbox{notebox}{colback=APMist,colframe=APNavy,boxrule=0.6pt,arc=2pt,left=8pt,right=8pt,top=5pt,bottom=5pt}
+\newtcolorbox{policycard}[2]{colback=white,colframe=#1,boxrule=1pt,arc=3pt,left=8pt,right=8pt,top=6pt,bottom=6pt,
+  fonttitle=\bfseries\large,colbacktitle=#1,coltitle=white,title={#2}}
+
+% ---------------- TikZ styles ---------------------------------------------
+\tikzset{
+  box/.style={draw=APNavy,line width=0.9pt,rounded corners=3pt,fill=white,align=center,font=\small,inner sep=5pt},
+  navybox/.style={box,fill=APNavy,text=white,font=\small\bfseries},
+  goldbox/.style={box,fill=APGold,draw=APGold!70!black,text=white,font=\small\bfseries},
+  creambox/.style={box,fill=APCream,draw=APGold},
+  mistbox/.style={box,fill=APMist},
+  arr/.style={-{Stealth[length=2.6mm]},line width=1pt,color=APNavy},
+  garr/.style={-{Stealth[length=2.6mm]},line width=1pt,color=APGold},
+}
+\newcommand{\figcaption}[1]{\par\smallskip{\centering\small\itshape\color{APGrey}#1\par}\medskip}
+
+\begin{document}
+
+% =====================================================================
+%  COVER
+% =====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+{\color{APGold}\rule{\linewidth}{2.2pt}}\\[-9pt]
+{\color{APGold}\rule{\linewidth}{0.6pt}}\\[1.0cm]
+\includegraphics[width=5.4cm]{../assets/algoprofessor-logo.png}\\[0.6cm]
+{\color{APGold}\large\bfseries DR.\ S.\ SATYANARAYANA POLICY CONSULTING \,$\cdot$\, ALGOPROFESSOR}\\[0.9cm]
+{\color{APNavy}\fontsize{32}{38}\selectfont\bfseries Education Policy\\[6pt] Compendium 2026}\\[0.6cm]
+{\color{APNavy}\Large\itshape Skills Over Marks: An Integrated Framework for Industry-Ready Graduates}\\[0.9cm]
+
+\begin{tikzpicture}
+  \foreach \i/\t/\s/\c in {0/I/{Learn by Morning,\\Build by Evening}/APNavy, 1/II/EXPLORE\\Framework/APSky, 2/III/Examination\\Reform/APGold, 3/IV/Enterprise AI\\Curriculum/APGreen}{
+    \node[draw=\c,line width=1.2pt,fill=white,rounded corners=4pt,minimum width=3.4cm,minimum height=2.1cm,align=center] at (\i*3.75,0) {};
+    \node[fill=\c,text=white,font=\bfseries,rounded corners=2pt,minimum width=1.6cm] at (\i*3.75,0.75) {Policy \t};
+    \node[align=center,font=\small\bfseries,text=APNavy] at (\i*3.75,-0.2) {\s};
+  }
+  \node[fill=APCream,draw=APGold,line width=0.8pt,rounded corners=3pt,minimum width=14.7cm,minimum height=0.8cm,font=\bfseries,text=APNavy] at (5.625,-1.75) {Foundation $\rightarrow$ Application $\rightarrow$ Real-Time Product: the Three-Layer Teaching Mechanism};
+\end{tikzpicture}\\[1.0cm]
+
+\begin{tcolorbox}[colback=APCream,colframe=APGold,boxrule=0.8pt,arc=3pt,width=0.86\linewidth,halign=center]
+\color{APNavy}\textbf{Policies \,$\cdot$\, Pedagogy \,$\cdot$\, Curriculum \,$\cdot$\, Assessment \,$\cdot$\, Industry Alignment}\\[3pt]
+\normalsize Version 1.0 \quad$\cdot$\quad December 2026 \quad$\cdot$\quad Aligned with NEP 2020 and NBA/NAAC outcome-based education
+\end{tcolorbox}
+\vfill
+{\color{APNavy}\large\bfseries Dr S Satyanarayana}\\[2pt]
+{\color{APGrey}Ph.D., PDF(AI), FARSC}\\[2pt]
+{\color{APNavy}Founder, CEO \& Chief Agentic AI Scientist, AlgoProfessor AI R\&D Solutions}\\[3pt]
+{\color{APGrey}\small \url{www.policies.algoprofessor.com} \,$\cdot$\, ceo@algoprofessor.com}\\[0.7cm]
+{\color{APGold}\rule{\linewidth}{0.6pt}}\\[-9pt]
+{\color{APGold}\rule{\linewidth}{2.2pt}}
+\end{titlepage}
+\setcounter{page}{2}
+
+% =====================================================================
+\section*{\color{APNavy}About this Compendium}
+\addcontentsline{toc}{section}{About this Compendium}
+% =====================================================================
+This compendium brings together, in one document, the complete body of education policy developed by Dr S Satyanarayana under \textbf{Dr.\ S.\ Satyanarayana Policy Consulting}, the policy practice of AlgoProfessor AI R\&D Solutions. It combines four policies, one teaching mechanism and one curriculum-development method into a single, coherent framework that a university can adopt in stages.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|C{1.4cm}|L{4.6cm}|X|}
+\hline
+\rowcolor{APNavy}\hdr{No.} & \hdr{Policy or mechanism} & \hdr{What it answers}\\ \hline
+I & Learn by Morning, Build by Evening (LBIAM) & \emph{When} do students build? A daily 2--5 PM Project Studio after morning theory and labs.\\ \hline
+II & EXPLORE Framework & \emph{What} do they build? One distinct real-world problem per student per semester, eight in all.\\ \hline
+III & Examination Reform Policy 2026 & \emph{How} are they assessed? 100 marks from demonstrated skill, with a hackathon end-examination.\\ \hline
+IV & Enterprise AI Product Development Curriculum & \emph{What} do they learn? Sixteen industry-aligned courses in three tracks.\\ \hline
+Core & Three-Layer Teaching Mechanism & \emph{How} is every topic taught? Foundation, Application and Real-Time Product layers.\\ \hline
+Method & Curriculum Development Method & \emph{How} are courses designed and kept current? From the skill horizon back to units, labs and capstones.\\ \hline
+\end{tabularx}
+\end{center}
+
+\subsection*{\color{APNavy}Online resources}
+\begin{center}
+\begin{tabularx}{\linewidth}{|L{4.4cm}|X|}
+\hline
+\rowcolor{APNavy}\hdr{Resource} & \hdr{Address}\\ \hline
+Policies I and II (website) & \url{https://www.policies.algoprofessor.com}\\ \hline
+EXPLORE full framework & \url{https://campus.algoprofessor.com}\\ \hline
+Policy III repository & \url{https://github.com/drssnaiml1-cell/algoprofessor-exam-reform-policy}\\ \hline
+Policy III interactive site & \url{https://drssnaiml1-cell.github.io/algoprofessor-exam-reform-policy}\\ \hline
+Policy IV repository & \url{https://github.com/drssnaiml1-cell/enterprise-ai-syllabus}\\ \hline
+Policy IV 3D website & \url{https://drssnaiml1-cell.github.io/enterprise-ai-syllabus}\\ \hline
+Contact & ceo@algoprofessor.com \,$\cdot$\, \url{https://www.algoprofessor.com}\\ \hline
+\end{tabularx}
+\end{center}
+
+\begin{notebox}
+\small The policies are presented as models for adoption. They take effect in an institution only after approval by its Board of Studies and Academic Council and, where applicable, its affiliating university. Placements and publications are outcomes the framework is designed to support; they are not guaranteed.
+\end{notebox}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+% =====================================================================
+\part{Why Reform Now}
+% =====================================================================
+\section{Industry Needs Today}
+\label{sec:industry}
+
+\subsection{The global picture}
+The World Economic Forum's \emph{Future of Jobs Report 2025}, drawing on more than 1,000 employers representing over 14 million workers in 55 economies, sets out the scale of change graduates now face:
+\begin{itemize}
+\item employers expect \textbf{39\% of workers' core skills to change by 2030};
+\item structural change will create \textbf{170 million} jobs and displace \textbf{92 million}, a churn equal to \textbf{22\%} of today's jobs;
+\item \textbf{AI and big data} top the list of fastest-growing skills, followed by \textbf{networks and cybersecurity} and \textbf{technological literacy};
+\item big data specialists, fintech engineers and \textbf{AI and machine learning specialists} are the fastest-growing roles in percentage terms, and \textbf{86\%} of employers expect AI and information-processing technologies to transform their business by 2030;
+\item \textbf{63\%} of employers name the \textbf{skills gap} as the biggest barrier to transforming their business; and
+\item human skills such as analytical thinking, creative thinking, resilience, flexibility and agility remain critical alongside technology skills.
+\end{itemize}
+
+\subsection{The Indian picture}
+\begin{itemize}
+\item \textbf{AI talent demand is outpacing supply.} The Deloitte--Nasscom report \emph{Advancing India's AI Skills} projects India's AI talent demand to rise from about \textbf{6--6.5 lakh to more than 12.5 lakh} between 2022 and 2027, growing at about 15\% a year while the AI market grows at 25--35\% a year, signalling a widening demand--supply gap. The report calls for coordinated action by industry, academia and government.
+\item \textbf{Employability is improving but still incomplete.} The \emph{India Skills Report 2026} places overall graduate employability at \textbf{56.35\%}, up from 54.81\% in 2025, with computer science graduates at about 80\%. Even so, roughly two in five graduates are not yet assessed as job-ready.
+\item \textbf{Degrees and jobs are often mismatched.} A 2026 NITI Aayog report, as reported in the press, finds only about 8.25\% of graduates in jobs matching their degree, graduate unemployment of about 13\%, and recommends demand-driven, industry-backed programmes.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  name=ai, ybar, width=7.2cm, height=5.6cm, bar width=22pt,
+  ymin=0, ymax=15, ylabel={Lakh professionals}, ylabel style={font=\small},
+  symbolic x coords={2022,2027}, xtick=data, enlarge x limits=0.5,
+  nodes near coords, nodes near coords style={font=\small\bfseries,color=APNavy},
+  title={\small\bfseries India's AI talent demand}, title style={color=APNavy},
+  axis line style={APNavy}, tick label style={font=\small},
+  ymajorgrids, grid style={APMist}]
+\addplot[fill=APGold,draw=APGold!70!black] coordinates {(2022,6.25) (2027,12.5)};
+\end{axis}
+\begin{axis}[
+  at={(ai.east)}, anchor=west, xshift=1.6cm,
+  ybar, width=7.2cm, height=5.6cm, bar width=18pt,
+  ymin=0, ymax=70, ylabel={Employable graduates (\%)}, ylabel style={font=\small},
+  symbolic x coords={2020,2025,2026}, xtick=data, enlarge x limits=0.3,
+  nodes near coords, nodes near coords style={font=\small\bfseries,color=APNavy},
+  title={\small\bfseries India Skills Report: employability}, title style={color=APNavy},
+  axis line style={APNavy}, tick label style={font=\small},
+  ymajorgrids, grid style={APMist}]
+\addplot[fill=APNavy,draw=APNavy] coordinates {(2020,46.21) (2025,54.81) (2026,56.35)};
+\end{axis}
+\end{tikzpicture}
+\figcaption{Figure 1. Demand for AI talent is doubling while about two in five graduates are still not job-ready. 2022 demand shown at the midpoint of the 6--6.5 lakh range. Sources: Deloitte--Nasscom (2024); India Skills Report 2026.}
+\end{center}
+
+\subsection{What industry needs from graduates}
+Reading these sources together, employers in 2026 need graduates who can:
+\begin{enumerate}
+\item \textbf{build and ship} working AI and data products, not only describe algorithms;
+\item work with \textbf{real data, real users and real constraints} of cost, latency, privacy and security;
+\item use \textbf{cloud, MLOps and agentic tools} that change every year, and keep learning;
+\item judge \textbf{responsibility}: bias, safety, privacy, regulation and the honest use of AI assistants;
+\item \textbf{explain and defend} their decisions to teams, clients and users; and
+\item show \textbf{verifiable evidence}: public repositories, deployed products, competition results and certifications.
+\end{enumerate}
+
+\subsection{The gap in conventional programmes}
+\begin{center}
+\begin{tabularx}{\linewidth}{|L{4.1cm}|X|X|}
+\hline
+\rowcolor{APNavy}\hdr{Dimension} & \hdr{Conventional programme} & \hdr{This framework}\\ \hline
+Daily time use & Theory and labs; afternoons often idle & Afternoon Project Studio every day (Policy I)\\ \hline
+Projects & One final-year project, often repeated & Eight distinct real problems per student (Policy II)\\ \hline
+Assessment & Three-hour written paper & 100 marks from skill; hackathon end-exam (Policy III)\\ \hline
+Curriculum & Slow to change; tool-light & Sixteen enterprise AI courses, reviewed against a skill horizon (Policy IV)\\ \hline
+Teaching & Lecture, then separate lab & Foundation, Application and Product layers on the same topic, same day\\ \hline
+Evidence of skill & Marks sheet & GitHub, live URLs, Kaggle ranks, employer ratings, Skill Passport\\ \hline
+AI tools & Banned or ignored & Allowed with a declared-use log\\ \hline
+\end{tabularx}
+\end{center}
+
+\section{Vision and Guiding Principles}
+\begin{keybox}[Vision.]
+Every graduate leaves with a portfolio of real, deployed work, verified skills that industry recognises, and the judgement to build AI responsibly. \emph{Marks fade. Skills stay.}
+\end{keybox}
+
+\begin{enumerate}
+\item \textbf{Same syllabus, new purpose.} The framework works within approved syllabi; it changes how time, problems and assessment are used.
+\item \textbf{Learn and build on the same day.} Every concept taught in the morning is applied that afternoon.
+\item \textbf{One student, one problem.} Each student owns a distinct real problem each semester.
+\item \textbf{Assess skill, not recall.} Marks come from building, defending and shipping.
+\item \textbf{Industry in the loop.} Problems, mentoring, juries and ratings involve practitioners.
+\item \textbf{Ethics by design.} No product is graded until it passes bias, privacy and consent checks.
+\item \textbf{Evidence in public.} Work lives in department-owned repositories and e-portfolios.
+\item \textbf{Equity.} Compute, connectivity and reasonable adjustments are provided to all students.
+\end{enumerate}
+
+% =====================================================================
+\part{The Integrated Framework}
+% =====================================================================
+\section{How the Policies Fit Together}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % roof
+  \fill[APNavy] (-0.4,6.0) -- (7.6,8.0) -- (15.6,6.0) -- cycle;
+  \node[text=white,font=\large\bfseries,align=center] at (7.6,6.75) {Industry-Ready, Responsible AI Graduate};
+  % pillars
+  \foreach \x/\c/\n/\t/\s in {0/APNavy/I/{Learn by Morning,\\Build by Evening}/provides the\\\emph{time}, 4/APSky/II/EXPLORE\\Framework/provides the\\\emph{problems}, 8/APGold/III/Examination\\Reform/provides the\\\emph{assessment}, 12/APGreen/IV/Enterprise AI\\Curriculum/provides the\\\emph{content}}{
+    \fill[white,draw=\c,line width=1.3pt,rounded corners=2pt] (\x,1.6) rectangle (\x+3.2,5.8);
+    \fill[\c] (\x,5.0) rectangle (\x+3.2,5.8);
+    \node[text=white,font=\bfseries] at (\x+1.6,5.4) {Policy \n};
+    \node[align=center,font=\small\bfseries,text=APNavy] at (\x+1.6,4.1) {\t};
+    \node[align=center,font=\small,text=APGrey] at (\x+1.6,2.5) {\s};
+  }
+  % base layers
+  \fill[APCream,draw=APGold,line width=0.9pt] (-0.4,0.75) rectangle (15.6,1.45);
+  \node[font=\bfseries,text=APNavy] at (7.6,1.1) {Three-Layer Teaching Mechanism: Foundation $\cdot$ Application $\cdot$ Real-Time Product};
+  \fill[APMist,draw=APNavy,line width=0.9pt] (-0.4,0.0) rectangle (15.6,0.6);
+  \node[font=\small\bfseries,text=APNavy] at (7.6,0.3) {Curriculum Development Method: skill horizon $\rightarrow$ roles $\rightarrow$ outcomes $\rightarrow$ units, labs, capstones};
+  \fill[APNavy!15,draw=APNavy!60] (-0.4,-0.65) rectangle (15.6,-0.1);
+  \node[font=\small,text=APNavy] at (7.6,-0.37) {NEP 2020 \,$\cdot$\, UGC CBCS \& Academic Bank of Credits \,$\cdot$\, NBA/NAAC Outcome-Based Education};
+\end{tikzpicture}
+\figcaption{Figure 2. The framework as a house: four policies stand on one teaching mechanism and one curriculum method, all grounded in national regulation.}
+\end{center}
+
+\subsection{The single student experience}
+A student does not experience four policies; they experience one week. The policies interlock as follows:
+\begin{itemize}
+\item \textbf{Policy IV} supplies the courses and their units.
+\item The \textbf{Three-Layer Mechanism} teaches each unit topic in the morning as Foundation (theory) and Application (lab).
+\item \textbf{Policy I} gives every afternoon to the Project Studio, where the topic becomes a feature of a real product.
+\item \textbf{Policy II} decides which real problem that product solves, unique to the student, from one of five lenses.
+\item \textbf{Policy III} assesses every course through skill labs, competitions, industry ratings and a hackathon end-examination, drawing on the evidence the studio has produced.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[node distance=0.55cm and 0.55cm]
+  \node[navybox,minimum width=3cm,minimum height=1.1cm] (c) {Policy IV\\Course unit};
+  \node[creambox,right=of c,minimum width=3cm,minimum height=1.1cm] (f) {Foundation\\9--11 AM theory};
+  \node[creambox,right=of f,minimum width=3cm,minimum height=1.1cm] (a) {Application\\11 AM--1 PM lab};
+  \node[goldbox,right=of a,minimum width=3cm,minimum height=1.1cm] (p) {Real-Time Product\\2--5 PM studio};
+  \node[box,below=1.1cm of p,minimum width=3cm,minimum height=1.1cm,draw=APSky,line width=1.2pt] (e) {Policy II\\student's own problem};
+  \node[box,below=1.1cm of a,minimum width=3cm,minimum height=1.1cm] (g) {GitHub commit,\\demo, user feedback};
+  \node[navybox,below=1.1cm of f,minimum width=3cm,minimum height=1.1cm,fill=APGold,draw=APGold] (x) {Policy III\\100-mark assessment};
+  \node[box,below=1.1cm of c,minimum width=3cm,minimum height=1.1cm,fill=APGreen,text=white,draw=APGreen,font=\small\bfseries] (o) {Skill Passport,\\portfolio, grade};
+  \draw[arr] (c)--(f); \draw[arr] (f)--(a); \draw[arr] (a)--(p);
+  \draw[arr,APSky] (e)--(p);
+  \draw[arr] (p)--(g); \draw[arr] (g)--(x); \draw[arr] (x)--(o);
+  \node[above=0.15cm of p,font=\footnotesize\itshape,text=APGrey] {Policy I: same-day loop};
+\end{tikzpicture}
+\figcaption{Figure 3. One day's flow: a unit topic is learned, practised, built into the student's own product, and turned into assessable evidence.}
+\end{center}
+
+% =====================================================================
+\section{The Three-Layer Teaching Mechanism}
+\label{sec:threelayer}
+% =====================================================================
+The Three-Layer Teaching Mechanism is the pedagogical core of every policy in this compendium. Each subject topic is taught in three layers, normally on the same day, so that understanding, skill and product grow together.
+
+\begin{center}
+\begin{tikzpicture}
+  \fill[APCream,draw=APGold,line width=1pt] (0,0) -- (12,0) -- (10,1.9) -- (2,1.9) -- cycle;
+  \fill[APSky!25,draw=APSky,line width=1pt] (2,1.9) -- (10,1.9) -- (8.2,3.7) -- (3.8,3.7) -- cycle;
+  \fill[APNavy,draw=APNavy,line width=1pt] (3.8,3.7) -- (8.2,3.7) -- (6,5.8) -- cycle;
+  \node[font=\bfseries,text=APNavy,align=center] at (6,1.0) {Layer 1: FOUNDATION\\[-1pt]\small\mdseries principles and reasons \,$\cdot$\, 9--11 AM theory};
+  \node[font=\bfseries,text=APNavy,align=center] at (6,2.8) {Layer 2: APPLICATION\\[-1pt]\small\mdseries practice on real data \,$\cdot$\, 11--1 lab};
+  \node[font=\small\bfseries,text=white,align=center] at (6,4.45) {Layer 3:\\REAL-TIME\\PRODUCT};
+  \draw[garr] (12.6,0.3) -- (12.6,5.4) node[midway,right,font=\small,text=APGold!80!black,align=left] {depth of skill\\and ownership};
+  \node[font=\small,text=APNavy,align=left,anchor=west] at (8.4,4.9) {Layer 3, 2--5 PM studio:\\a deployed feature\\used by a real person};
+\end{tikzpicture}
+\figcaption{Figure 4. The three layers. Each layer builds on the one below; the top layer is where a real person uses what the student built.}
+\end{center}
+
+\subsection{Layer definitions}
+\begin{center}
+{\small
+\begin{tabularx}{\linewidth}{|L{2.4cm}|L{2.2cm}|X|X|L{2.7cm}|}
+\hline
+\rowcolor{APNavy}\hdr{Layer} & \hdr{When} & \hdr{Purpose} & \hdr{Assessed through} & \hdr{Output}\\ \hline
+\textbf{Foundation} & 9--11 AM, theory & Understand principles and the reasons behind them & Concept quizzes, explanations, problem solving, viva questions & Concept notes\\ \hline
+\textbf{Application} & 11 AM--1 PM, laboratory & Apply concepts to guided exercises and realistic datasets & Lab tasks, code quality, practical checks, auto-graded problem sets & Lab solutions, reusable code\\ \hline
+\textbf{Real-Time Product} & 2--5 PM, Project Studio & Add the day's concept to a live product used by a real person & Working demo, GitHub commits, user feedback, viva & Deployed feature, portfolio entry\\ \hline
+\end{tabularx}}
+\end{center}
+
+\subsection{Worked example: one topic in three layers}
+\textbf{Topic:} Retrieval-Augmented Generation (a unit of the Large Language Models course).
+\begin{itemize}
+\item \textbf{Foundation.} Why language models hallucinate; embeddings and vector similarity; how retrieval grounds an answer; evaluation of faithfulness. Output: a one-page concept note.
+\item \textbf{Application.} Build a small RAG pipeline over a provided document set in the lab; measure retrieval recall and answer faithfulness on a test set. Output: a tested notebook.
+\item \textbf{Real-Time Product.} Add a grounded question-answering feature to the student's own product, for example an assistant that answers a farmer's questions from state agriculture advisories in the local language, and collect feedback from two users. Output: a deployed feature, a commit and a short case note.
+\end{itemize}
+
+\subsection{How the layers map to Bloom's taxonomy and to Policy III}
+\begin{center}
+\begin{tikzpicture}[node distance=0.25cm]
+  \node[creambox,minimum width=4.6cm,minimum height=1.0cm] (f) {\textbf{Foundation}\\Remember \,$\cdot$\, Understand};
+  \node[mistbox,right=0.5cm of f,minimum width=4.6cm,minimum height=1.0cm] (a) {\textbf{Application}\\Apply \,$\cdot$\, Analyse};
+  \node[navybox,right=0.5cm of a,minimum width=4.6cm,minimum height=1.0cm] (p) {Real-Time Product\\Evaluate \,$\cdot$\, Create};
+  \node[box,below=0.4cm of f,minimum width=4.6cm,font=\footnotesize] {Policy III: A4 viva, A2 checkpoints};
+  \node[box,below=0.4cm of a,minimum width=4.6cm,font=\footnotesize] {Policy III: A1 problem sets, A3, B1--B2};
+  \node[box,below=0.4cm of p,minimum width=4.6cm,font=\footnotesize] {Policy III: C1, D1--D7};
+  \draw[arr] (f)--(a); \draw[arr] (a)--(p);
+\end{tikzpicture}
+\figcaption{Figure 5. Each layer targets higher Bloom levels and feeds a different part of the Policy III assessment.}
+\end{center}
+
+\subsection{Three layers in every course unit}
+The same three layers organise each unit of every course in Policy IV. In the course packs published on GitHub, each unit carries a three-level map: \emph{Foundation} (concepts and mathematics), \emph{Application} (labs and notebooks) and \emph{Production / Development} (the product feature, deployment and monitoring). The Sunday AI Scientist programmes of AlgoProfessor use the same three steps each week (fundamental, application, real-time production), with a weekly GitHub submission.
+
+% =====================================================================
+\section{Policy I: Learn by Morning, Build by Evening (LBIAM)}
+% =====================================================================
+\begin{policycard}{APNavy}{Policy I at a glance}
+\textbf{Aim:} move students from studying for marks to building skills. The syllabus stays the same; the afternoon gets a new purpose.\\
+\textbf{Tagline:} \emph{Marks fade. Skills stay.} \quad \textbf{Proposed weight:} 4 credits per semester for the Project Studio, subject to the Board of Studies.
+\end{policycard}
+
+\subsection{Daily timetable}
+\begin{center}
+\begin{tikzpicture}[x=1.25cm]
+  \foreach \h/\l in {9/9 AM,10/10,11/11,12/12 PM,13/1,14/2,15/3,16/4,17/5 PM}{
+    \draw[APGrey] (\h-9,-0.15) -- (\h-9,0.1); \node[font=\footnotesize,text=APGrey,below] at (\h-9,-0.15) {\l};}
+  \draw[APNavy,line width=1pt] (0,0) -- (8,0);
+  \fill[APCream,draw=APGold] (0,0.25) rectangle (2,1.35); \node[font=\small\bfseries,text=APNavy,align=center] at (1,0.8) {Foundation\\theory};
+  \fill[APSky!25,draw=APSky] (2,0.25) rectangle (4,1.35); \node[font=\small\bfseries,text=APNavy,align=center] at (3,0.8) {Application\\laboratory};
+  \fill[APMist,draw=APGrey] (4,0.25) rectangle (5,1.35); \node[font=\small,text=APGrey,align=center] at (4.5,0.8) {Lunch};
+  \fill[APNavy] (5,0.25) rectangle (8,1.35); \node[font=\small\bfseries,text=white,align=center] at (6.5,0.8) {Real-Time Product\\Project Studio};
+  \node[font=\footnotesize\itshape,text=APGrey] at (4,1.7) {Classes run 9:00 AM--1:00 PM including a lunch hour, per institutional timetable; Saturday afternoons stay free.};
+\end{tikzpicture}
+\figcaption{Figure 6. The LBIAM day.}
+\end{center}
+
+\subsection{Six signature components}
+\begin{enumerate}
+\item \textbf{Same-day Learn $\rightarrow$ Build loop.} Each morning concept is applied in the product that afternoon.
+\item \textbf{Real-Problem Bank.} Live problems from farms, hospitals, gram panchayats, MSMEs and industry, with one problem per student (governed by Policy II).
+\item \textbf{2026 Skill Passport.} Ten industry skills verified each semester as micro-badges, credited to the Academic Bank of Credits.
+\item \textbf{AI co-mentor plus human mentor.} AI tools are used with a declared-use log; faculty check understanding in daily stand-ups.
+\item \textbf{Friday Demo Day.} A five-minute weekly public demonstration. Each project ends with a GitHub repository, a live URL and a case study.
+\item \textbf{Ethics-by-Design gate.} Projects are not graded until they pass bias, privacy and consent checks.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}
+  \def\R{2.35}
+  \foreach \a/\t/\c in {90/Learn\\(morning)/APNavy, 18/Build\\(studio)/APGold, -54/Demo\\(Friday)/APSky, -126/{Feedback\\(users, mentor)}/APGreen, 162/Improve\\(next day)/APRust}{
+    \node[circle,fill=\c,text=white,font=\footnotesize\bfseries,align=center,minimum size=1.75cm] (n\a) at (\a:\R) {\t};}
+  \foreach \a/\b in {90/18,18/-54,-54/-126,-126/162,162/90}{\draw[arr,shorten >=2pt,shorten <=2pt] (n\a) to[bend left=18] (n\b);}
+  \node[font=\small\bfseries,text=APNavy,align=center] at (0,0) {Same-day\\loop};
+\end{tikzpicture}
+\figcaption{Figure 7. The weekly build loop of Policy I.}
+\end{center}
+
+\subsection{Assessment under Policy I}
+Continuous evaluation of the Project Studio covers the proposal, weekly progress and a \emph{Fail-Forward Journal}, a mid-semester demo, the final product, Skill Passport evidence, and the ethics gate with viva. Where Policy III is adopted, this evidence also feeds Components C and D of each course (Section~\ref{sec:integration}).
+
+\subsection{Illustration}
+In an AI \& Data Science programme, a Semester~5 student, Priya, builds a crop-disease detection app across the semester alongside her subjects: deep learning gives the model, cloud computing the deployment, data visualisation the farmer dashboard, AI ethics the consent and bias checks, and mobile computing the field app.
+
+% =====================================================================
+\section{Policy II: The EXPLORE Framework}
+% =====================================================================
+\begin{policycard}{APSky}{Policy II at a glance}
+\textbf{EXPLORE:} \emph{Eight-semester eXPerience Ladder for Original Research \& Engineering.} Each semester pairs one core skill with one mandatory exploration project (E1--E8), assigned to each student individually. By Semester VIII every graduate has eight documented, public projects.
+\end{policycard}
+
+\subsection{The eight-semester ladder}
+\begin{center}
+\begin{tikzpicture}[estep/.style={draw=#1,line width=1.1pt,fill=white,rounded corners=3pt,minimum width=3.3cm,minimum height=1.75cm,align=center,font=\footnotesize\bfseries}]
+  \foreach \i/\x/\y/\c/\e/\s in {1/0/0/APSky/{E1 Community\\digitisation utility}/Python foundations, 2/3.65/0/APSky/{E2 Efficient systems\\for public services}/Data structures \& algorithms, 3/7.3/0/APSky!60!APNavy/{E3 AI for\\social good}/AI skill set, 4/10.95/0/APSky!60!APNavy/{E4 Predictive\\intelligence engine}/ML \& deep learning, 5/10.95/-2.6/APNavy/{E5 Data pipeline\\\& public dashboard}/Data science \& engineering, 6/7.3/-2.6/APNavy/{E6 Conversational \&\\adaptive intelligence}/RL \& LLMs, 7/3.65/-2.6/APGold/{E7 Autonomous \&\\embodied AI system}/Agentic \& physical AI, 8/0/-2.6/APGold/{E8 Combined\\capstone product}/Capstone integration}{
+    \node[estep=\c] (e\i) at (\x,\y) {\e\\[2pt]{\mdseries\color{APGrey}\s}};
+    \node[circle,fill=\c,text=white,font=\scriptsize\bfseries,minimum size=0.62cm,inner sep=0pt] at ([xshift=4pt,yshift=-4pt]e\i.north west) {\expandafter\uppercase\expandafter{\romannumeral\i}};
+  }
+  \foreach \a/\b in {1/2,2/3,3/4,5/6,6/7,7/8}{\draw[arr] (e\a)--(e\b);}
+  \draw[arr] (e4.south)--(e5.north);
+  \node[goldbox,left=0.25cm of e8,minimum height=1.75cm,text width=1.2cm,font=\scriptsize\bfseries] {8-project\\CV};
+\end{tikzpicture}
+\figcaption{Figure 8. EXPLORE: each semester (I--VIII) adds a core skill (grey) and an individual exploration project (E1--E8), ending in a public eight-project CV.}
+\end{center}
+
+\begin{center}
+{\small
+\begin{longtable}{|C{0.9cm}|L{4.2cm}|L{4.3cm}|L{5.2cm}|}
+\hline
+\rowcolor{APNavy}\hdr{Sem} & \hdr{Core skill track} & \hdr{Exploration project} & \hdr{Typical problem lens}\\ \hline
+\endhead
+I & Programming foundations (Python) & E1 Community Digitisation Utility & Village record-keeping, small-business automation\\ \hline
+II & Data structures \& algorithms & E2 Efficient Systems for Public Services & Logistics, queueing, resource allocation\\ \hline
+III & AI skill set (search, knowledge representation, expert systems, intro ML) & E3 AI for Social Good & Rule-based advisory and diagnostic systems for SDG themes\\ \hline
+IV & Machine learning \& deep learning & E4 Predictive Intelligence Engine & Agriculture, health, disaster or industry prediction\\ \hline
+V & Data science \& data engineering & E5 End-to-End Data Pipeline \& Dashboard & Open-data pipelines and public dashboards\\ \hline
+VI & Reinforcement learning \& LLMs & E6 Conversational \& Adaptive Intelligence & Multilingual assistants, RL-based scheduling\\ \hline
+VII & Agentic AI, physical AI, frontier AI & E7 Autonomous \& Embodied Intelligence System & Multi-agent automation, robotics/IoT\\ \hline
+VIII & Capstone integration & E8 Combined Capstone Project & Deployable full-stack product (placement, start-up or global track)\\ \hline
+\end{longtable}}
+\end{center}
+
+\subsection{Five problem lenses}
+\begin{center}
+\begin{tikzpicture}
+  \node[circle,fill=APNavy,text=white,font=\small\bfseries,align=center,minimum size=2.4cm] (c) at (0,0) {Central\\Exploration\\Register};
+  \foreach \a/\t/\s/\col in {90/Industry/{partners, start-ups, alumni}/APGold, 18/Village/{panchayat, farmers, artisans}/APGreen, -54/State/{e-governance, departments}/APSky, -126/National/{Digital India, Skill India}/APRust, 162/SDG/17 UN goals/APNavy!70}{
+    \node[draw=\col,line width=1.2pt,fill=white,rounded corners=3pt,align=center,minimum width=2.9cm,minimum height=1.1cm,font=\small] (l\a) at (\a:3.5) {\textbf{\t}\\\footnotesize\s};
+    \draw[arr,\col] (l\a) -- (c);
+  }
+\end{tikzpicture}
+\figcaption{Figure 9. Problems come from five lenses and are logged once in a central register, so no two students in a batch receive the same statement.}
+\end{center}
+
+\subsection{Governance}
+\begin{itemize}
+\item \textbf{Central Exploration Register.} Every assigned statement is logged; it is not reissued to a later batch unless the Head of Department opens it for extension.
+\item \textbf{Department GitHub and e-Portfolio.} One department-owned organisation; one repository per student per semester, named \texttt{SEM<n>\_<Year>\_<RollNo>\_<Title>}; faculty are owners and reviewers, students are maintainers; all projects are public evidence.
+\item \textbf{Repository contents.} Problem statement; README with objective, approach and results; source code; dataset citation; results and screenshots; reflection on skill outcomes.
+\item \textbf{Eight-project CV.} A one-page graduate CV built from eight projects, repository links and certifications.
+\item \textbf{Certification ladder.} Semester-wise certifications and an L0--L3 career ladder (Foundation, Associate-entry, Associate, Professional).
+\end{itemize}
+
+\subsection{Project rubric (per exploration project)}
+\begin{center}
+\begin{tabular}{|L{9.5cm}|C{2.2cm}|}
+\hline
+\rowcolor{APNavy}\hdr{Criterion} & \hdr{Weight}\\ \hline
+Problem understanding and real-world fit & 15\%\\ \hline
+Skill application (the semester's core skill) & 25\%\\ \hline
+Implementation and functionality & 25\%\\ \hline
+Data and evidence basis & 10\%\\ \hline
+Documentation & 10\%\\ \hline
+GitHub and e-Portfolio compliance & 10\%\\ \hline
+Presentation / viva & 5\%\\ \hline
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{Policy III: Examination Reform Policy 2026}
+% =====================================================================
+\begin{policycard}{APGold}{Policy III at a glance}
+\textbf{Ref.\ AP/EXR/2026/02.} The written end-semester examination is replaced by a 24-hour hackathon. All \textbf{100 marks} come from demonstrated skill, with each element adapted from proven practice at a leading university. Full 20-page policy and interactive calculator: \url{https://github.com/drssnaiml1-cell/algoprofessor-exam-reform-policy}.
+\end{policycard}
+
+\begin{center}
+\begin{tikzpicture}
+  \def\r{2.3}\def\R{3.5}
+  \foreach \s/\e/\c/\l/\m in {0/90/APNavy/A. Skill Mastery Labs/25, 90/144/APSky/B. Kaggle \& Competitions/15, 144/180/APGreen/C. Industry Evaluation/10, 180/360/APGold/D. Hackathon \& Product/50}{
+    \fill[\c,draw=white,line width=1.5pt] ({90-\s}:\R) arc ({90-\s}:{90-\e}:\R) -- ({90-\e}:\r) arc ({90-\e}:{90-\s}:\r) -- cycle;
+    \pgfmathsetmacro{\mid}{90-(\s+\e)/2}
+    \node[text=white,font=\bfseries] at (\mid:2.9) {\m};
+  }
+  \node[font=\Huge\bfseries,text=APNavy] at (0,0.2) {100};
+  \node[font=\small,text=APGold!80!black] at (0,-0.55) {MARKS};
+  \foreach \y/\c/\t in {-4.3/APNavy/{A. Skill Mastery Labs (25): problem sets, checkpoints, live coding, viva},-4.9/APSky/{B. Kaggle \& Open Competitions (15): entries, leaderboard band, notebook},-5.5/APGreen/{C. Industry Skill Evaluation (10): employer rating, reflective log},-6.1/APGold/{D. Hackathon \& Product (50): proposal through to individual oral defence}}{
+    \fill[\c] (-4.6,\y-0.15) rectangle (-4.3,\y+0.15);
+    \node[anchor=west,font=\small,text=APNavy] at (-4.2,\y) {\t};}
+\end{tikzpicture}
+\figcaption{Figure 10. The 100-mark architecture of Policy III.}
+\end{center}
+
+\subsection{Marks architecture}
+\begin{center}
+{\small
+\begin{longtable}{|L{2.8cm}|L{6.4cm}|C{1.1cm}|L{4.0cm}|}
+\hline
+\rowcolor{APNavy}\hdr{Component} & \hdr{Element} & \hdr{Marks} & \hdr{Adapted from}\\ \hline
+\endhead
+\multirow{4}{=}{\textbf{\color{APNavy}A. Skill Mastery Labs (25)}} & A1 Weekly problem sets, auto-graded & 8 & Harvard CS50\\ \cline{2-4}
+ & A2 Competency checkpoints, one re-attempt & 7 & Olin College\\ \cline{2-4}
+ & A3 Live coding \& debugging practical & 5 & Industry interview\\ \cline{2-4}
+ & A4 Code-explain viva & 5 & Oxford / Cambridge\\ \hline
+\multirow{3}{=}{\textbf{\color{APNavy}B. Kaggle \& Competitions (15)}} & B1 Valid submissions in two approved competitions & 5 & Kaggle / Zindi / AIcrowd\\ \cline{2-4}
+ & B2 Leaderboard band (top 10\% = 5, 25\% = 4, 50\% = 3, valid = 1) & 5 & Private leaderboard\\ \cline{2-4}
+ & B3 Public notebook / write-up & 5 & Open-science review\\ \hline
+\multirow{2}{=}{\textbf{\color{APNavy}C. Industry (10)}} & C1 Employer-rated live industry problem & 6 & U.\ Waterloo co-op\\ \cline{2-4}
+ & C2 Reflective log \& self-assessment & 4 & Waterloo FRTF\\ \hline
+\multirow{7}{=}{\textbf{\color{APNavy}D. Hackathon \& Product (50)}} & D1 Proposal \& milestone & 5 & Stanford CS229/230\\ \cline{2-4}
+ & D2 Problem framing \& user validation & 5 & Olin; MIT 2.009\\ \cline{2-4}
+ & D3 Working prototype / MVP demo & 15 & MIT 2.009\\ \cline{2-4}
+ & D4 Tests, CI, deployment, README & 8 & CS50; DevOps\\ \cline{2-4}
+ & D5 Responsible-AI review & 5 & Model cards; NIST AI RMF\\ \cline{2-4}
+ & D6 Launch pitch to industry jury & 5 & MIT 2.009 launch\\ \cline{2-4}
+ & D7 Individual oral defence & 7 & Aalborg PBL exam\\ \hline
+\rowcolor{APNavy}\multicolumn{2}{|r|}{\hdr{TOTAL}} & \cellcolor{APGold}\hdr{100} & \hdr{No written paper}\\ \hline
+\end{longtable}}
+\end{center}
+
+\subsection{Key rules}
+\begin{itemize}
+\item \textbf{Passing:} at least 40/100 overall \emph{and} at least 20/50 in Component D; UGC 10-point grades (O $\geq$ 90, A+ 80--89, A 70--79, B+ 60--69, B 55--59, C 50--54, P 40--49, F $<$ 40).
+\item \textbf{Individual accountability:} team marks for D1--D5 are adjusted by a factor of 0.6--1.1 from the oral defence, version-control history and peer assessment.
+\item \textbf{AI-tool use:} allowed only with a disclosure log of tools, prompts and where output was used.
+\item \textbf{Research fast-track:} a project paper accepted at a Scopus-indexed venue earns the full D1 marks.
+\item \textbf{Mastery re-attempts:} one re-attempt for a failed competency checkpoint; a supplementary hackathon each semester.
+\item \textbf{Inclusion:} reasonable adjustments and free GPU/cloud credits for every student.
+\end{itemize}
+
+% =====================================================================
+\section{Policy IV: Enterprise AI Product Development Curriculum}
+% =====================================================================
+\begin{policycard}{APGreen}{Policy IV at a glance}
+Sixteen courses that prepare learners to \textbf{design, build, deploy and govern AI products at enterprise scale}: a ten-course Core AI Track, a five-course Emerging Technologies Track and an Industry Practice Track in Forward Deployed Engineering. Repository and 3D website: \url{https://github.com/drssnaiml1-cell/enterprise-ai-syllabus}.
+\end{policycard}
+
+\subsection{Three tracks, sixteen courses}
+\begin{center}
+\begin{tikzpicture}[course/.style={draw=#1,line width=0.9pt,fill=white,rounded corners=2pt,font=\scriptsize,align=center,minimum width=2.75cm,minimum height=0.62cm,inner sep=2pt}]
+  \node[navybox,minimum width=15.6cm] (h1) at (7.3,6.15) {Core AI Track (EAI-101 to EAI-110)};
+  \foreach \i/\t in {0/101 Artificial Intelligence,1/102 Machine Learning,2/103 Deep Learning,3/104 Reinforcement Learning,4/105 Computer Vision}{\node[course=APNavy] at (\i*3.15+1.0,5.35) {\t};}
+  \foreach \i/\t in {0/106 Large Language Models,1/107 Agentic AI,2/108 Generative AI,3/109 Data Engineering for AI,4/110 Trustworthy AI}{\node[course=APNavy] at (\i*3.15+1.0,4.55) {\t};}
+  \node[box,fill=APSky,draw=APSky,text=white,font=\small\bfseries,minimum width=15.6cm] at (7.3,3.6) {Emerging Technologies Track (EAI-111 to EAI-115)};
+  \foreach \i/\t in {0/111 Quantum Computing\\\& Quantum AI,1/{112 Edge AI, TinyML\\\& AIoT},2/113 Physical AI \&\\Intelligent Robotics,3/114 AI-Driven\\Cybersecurity,4/115 Blockchain \&\\Decentralised AI}{\node[course=APSky,minimum height=0.85cm] at (\i*3.15+1.0,2.75) {\t};}
+  \node[goldbox,minimum width=15.6cm] at (7.3,1.75) {Industry Practice Track};
+  \node[course=APGold,minimum width=9cm,minimum height=0.7cm,font=\small] at (7.3,1.0) {116 Forward Deployed Engineering (FDE): embed with a client, build, deploy, measure value};
+\end{tikzpicture}
+\figcaption{Figure 11. The Policy IV curriculum: sixteen courses in three tracks.}
+\end{center}
+
+\subsection{Course design standard}
+Every course in Policy IV:
+\begin{itemize}
+\item has \textbf{five units}, each ending in a concrete hands-on outcome, a working artefact the learner builds;
+\item pairs \textbf{45 lecture hours with 30 hours of tool-driven laboratory work} (L--T--P--C 3--0--2--4) and \textbf{8 labs};
+\item maps \textbf{five course outcomes to Bloom levels} for OBE, NBA and NAAC documentation; and
+\item ends in an \textbf{enterprise capstone product}, with recommended industry certifications, skills, job roles, salary bands and the top three programming languages for 2026--2035.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[node distance=0.35cm]
+  \node[creambox,minimum width=2.75cm,minimum height=1.2cm] (u1) {\textbf{Unit I}\\Foundations};
+  \node[creambox,right=of u1,minimum width=2.75cm,minimum height=1.2cm] (u2) {\textbf{Unit II}\\Core methods};
+  \node[mistbox,right=of u2,minimum width=2.75cm,minimum height=1.2cm] (u3) {\textbf{Unit III}\\Advanced methods};
+  \node[mistbox,right=of u3,minimum width=2.75cm,minimum height=1.2cm] (u4) {\textbf{Unit IV}\\Production\\engineering};
+  \node[navybox,right=of u4,minimum width=2.75cm,minimum height=1.2cm] (u5) {Unit V\\Deployment,\\governance,\\capstone};
+  \draw[arr] (u1)--(u2); \draw[arr] (u2)--(u3); \draw[arr] (u3)--(u4); \draw[arr] (u4)--(u5);
+  \draw[decorate,decoration={brace,amplitude=6pt,mirror},APGold,line width=1pt] ([yshift=-4pt]u1.south west) -- ([yshift=-4pt]u5.south east) node[midway,below=8pt,font=\small,text=APNavy] {each unit taught in three layers: Foundation $\cdot$ Application $\cdot$ Real-Time Product};
+\end{tikzpicture}
+\figcaption{Figure 12. The five-unit arc that every Policy IV course follows.}
+\end{center}
+
+\subsection{Forward Deployed Engineering (EAI-116)}
+FDE is the delivery layer of enterprise AI: engineers embed with a client, find the problem worth solving, build on the client's own data and systems, and stay until the solution is adopted and its value is measured. Its five units are: the FDE model and customer discovery; rapid prototyping on customer data; integration and deployment in customer environments; production reliability, evaluation and adoption; and enterprise delivery, value realisation and capstone.
+
+\subsection{Career pathways}
+\begin{center}
+{\small
+\begin{longtable}{|L{4.1cm}|L{6.1cm}|L{4.6cm}|}
+\hline
+\rowcolor{APNavy}\hdr{Target role} & \hdr{Core courses} & \hdr{Recommended extras}\\ \hline
+\endhead
+AI / ML Engineer & 101 AI, 102 ML, 103 DL, 109 Data Engineering & 106 LLMs\\ \hline
+LLM \& Generative AI Engineer & 103 DL, 106 LLMs, 108 Generative AI & 107 Agentic AI, 110 Trustworthy AI\\ \hline
+Agentic AI Engineer & 106 LLMs, 107 Agentic AI, 110 Trustworthy AI & 101 AI, 109, 116 FDE\\ \hline
+Forward Deployed Engineer & 116 FDE, 107, 106, 109 & 110, 101\\ \hline
+Data Scientist & 102 ML, 109 Data Engineering & 103 DL, 110\\ \hline
+Data / MLOps Engineer & 109 Data Engineering, 102 ML & 106 LLMs\\ \hline
+Computer Vision \& Edge AI Engineer & 103 DL, 105 CV, 112 Edge AI & 113 Physical AI\\ \hline
+Robotics / Physical AI Engineer & 104 RL, 105 CV, 113 Physical AI & 112 Edge AI\\ \hline
+AI Security Engineer & 110 Trustworthy AI, 114 AI Cybersecurity & 106, 107\\ \hline
+Responsible AI \& Governance Lead & 110 Trustworthy AI, 102 ML & 115 Blockchain\\ \hline
+Quantum Software Engineer & 111 Quantum, 102 ML & 103 DL\\ \hline
+AI Product Manager / Solutions Architect & 101 AI, 107 Agentic AI, 110 Trustworthy AI & 106, 109, 116\\ \hline
+\end{longtable}}
+\end{center}
+
+\begin{notebox}
+\small Policy IV publishes a default assessment scheme per course (lab work 20\%, two mid-terms 20\%, mini-project 20\%, enterprise capstone 40\%). Where an institution adopts Policy III, the Policy III 100-mark scheme replaces it, and the enterprise capstone becomes the Component D hackathon product.
+\end{notebox}
+
+% =====================================================================
+\part{Curriculum Development}
+% =====================================================================
+\section{The Curriculum Development Method}
+\label{sec:cdm}
+
+Courses in this framework are not written from a textbook outwards. They are designed \emph{backwards} from the skills industry will need, and reviewed every year against a published skill horizon.
+
+\begin{center}
+\begin{tikzpicture}
+  \def\R{3.4}
+  \foreach \i/\t/\c in {0/1. Skill horizon\\2026--2035/APNavy, 1/2. Job roles \&\\career pathways/APSky, 2/{3. Course outcomes\\(Bloom, CO--PO)}/APGreen, 3/4. Five units with\\hands-on outcomes/APGold, 4/5. Three-layer\\lesson design/APRust, 5/{6. Labs, capstone,\\certifications}/CycA, 6/{7. Policy III\\assessment}/CycB, 7/{8. Attainment \&\\annual review}/CycC}{
+    \pgfmathsetmacro{\ang}{90-\i*45}
+    \node[circle,fill=\c,text=white,font=\scriptsize\bfseries,align=center,minimum size=2.05cm] (s\i) at (\ang:\R) {\t};}
+  \foreach \i in {0,...,7}{\pgfmathtruncatemacro{\j}{mod(\i+1,8)}\draw[arr,shorten >=3pt,shorten <=3pt] (s\i) to[bend left=12] (s\j);}
+  \node[font=\small\bfseries,text=APNavy,align=center] at (0,0) {Backward design,\\forward review};
+\end{tikzpicture}
+\figcaption{Figure 13. The eight-step curriculum development cycle.}
+\end{center}
+
+\subsection{The eight steps}
+\begin{enumerate}
+\item \textbf{Skill horizon.} Publish a three-wave forecast of skills for 2026--2035, reviewed each semester (Section~\ref{sec:horizon}).
+\item \textbf{Job roles and pathways.} Translate the horizon into target roles and the course combinations that lead to them.
+\item \textbf{Course outcomes.} Write five measurable COs per course, mapped to Bloom levels, POs and PSOs.
+\item \textbf{Five units.} Organise content as foundations, core methods, advanced methods, production engineering, and deployment with governance and capstone; give each unit a concrete hands-on outcome.
+\item \textbf{Three-layer lesson design.} Plan every topic at Foundation, Application and Real-Time Product layers (Section~\ref{sec:threelayer}).
+\item \textbf{Labs, capstone and certifications.} Specify eight labs, an enterprise capstone and recommended industry certifications for each course.
+\item \textbf{Assessment.} Assess through Policy III, mapping each element to COs.
+\item \textbf{Attainment and review.} Compute CO attainment each semester; retire saturated problems; revise courses annually.
+\end{enumerate}
+
+\subsection{Course pack standard}
+Each course is delivered as an open \textbf{GitHub course pack}, so that students, faculty and accreditors see the same evidence:
+\begin{center}
+\begin{tabularx}{\linewidth}{|L{4.3cm}|X|}
+\hline
+\rowcolor{APNavy}\hdr{Component} & \hdr{Contents}\\ \hline
+Syllabus \& lesson plan & Units, hours, COs with Bloom levels, CO--PO mapping, week-wise plan\\ \hline
+Unit notes \& presentations & LaTeX/PDF notes and slide decks, each with source files\\ \hline
+Laboratory & Lab manual, runnable notebooks, auto-graded problem sets\\ \hline
+Question bank \& quizzes & Bloom-tagged questions, multiple-choice quizzes, CIA papers\\ \hline
+Projects \& research & Capstone ideas, research ideas, assignment and problem sets\\ \hline
+Career readiness & Interview preparation, job roles, certification map, cheat sheet\\ \hline
+Three-layer maps & A Foundation / Application / Production map for every unit\\ \hline
+Attainment & CO attainment workbook and report for NBA/NAAC\\ \hline
+\end{tabularx}
+\end{center}
+
+\subsection{Skill horizon 2026--2035}
+\label{sec:horizon}
+\begin{center}
+\begin{tikzpicture}[x=1.55cm]
+  \draw[APNavy,line width=1.4pt,-{Stealth[length=3mm]}] (0,0) -- (10.4,0);
+  \foreach \y in {2026,...,2035}{\pgfmathtruncatemacro{\x}{\y-2026}\draw[APNavy] (\x+0.2,-0.12)--(\x+0.2,0.12); \node[font=\scriptsize,text=APGrey,below] at (\x+0.2,-0.12) {\y};}
+  \fill[APNavy,rounded corners=3pt] (0.1,0.35) rectangle (3.25,2.9);
+  \fill[APSky,rounded corners=3pt] (3.35,0.35) rectangle (6.25,2.9);
+  \fill[APGold,rounded corners=3pt] (6.35,0.35) rectangle (10.2,2.9);
+  \node[text=white,align=center,font=\footnotesize] at (1.675,1.6) {\textbf{Wave 1, 2026--2028}\\\textbf{Agentic \& cloud-native}\\LLM fine-tuning, RAG,\\agent frameworks, MLOps,\\Kubernetes, lakehouse};
+  \node[text=white,align=center,font=\footnotesize] at (4.8,1.6) {\textbf{Wave 2, 2029--2031}\\\textbf{AI-native systems \& trust}\\agent evaluation, AI\\governance, privacy\\engineering, AI security};
+  \node[text=white,align=center,font=\footnotesize] at (8.275,1.6) {\textbf{Wave 3, 2032--2035}\\\textbf{Autonomous, quantum-safe \& edge}\\embodied AI and robotics, digital\\twins, post-quantum migration,\\edge intelligence};
+\end{tikzpicture}
+\figcaption{Figure 14. The three-wave skill horizon. It is a planning forecast, reviewed each semester, not a guarantee of job openings.}
+\end{center}
+
+\subsection{Cross-cutting skill ladders}
+Three ladders grow across all eight semesters: \textbf{cloud computing} (introduced in Semester III, applied in V, production-grade in VII--VIII), \textbf{vector databases} (embeddings in V, RAG in VI, production in VII--VIII) and \textbf{full-stack AI development} (web and database basics in II, dashboards and API-served models in V, complete AI products in VII--VIII).
+
+% =====================================================================
+\part{Implementation}
+% =====================================================================
+\section{Integration: One Semester, All Four Policies}
+\label{sec:integration}
+
+\begin{center}
+{\small
+\begin{longtable}{|C{1.4cm}|L{3.1cm}|L{3.1cm}|L{3.1cm}|L{3.4cm}|}
+\hline
+\rowcolor{APNavy}\hdr{Weeks} & \hdr{Policy IV: learn} & \hdr{Policy I: build} & \hdr{Policy II: problem} & \hdr{Policy III: assess}\\ \hline
+\endhead
+1--2 & Unit I foundations & Studio set-up, repo created & Problem assigned from register & Scheme published; accounts registered\\ \hline
+3--5 & Unit II core methods & First features; Demo Days begin & User interviews & A1 problem sets, A2 checkpoints\\ \hline
+6--8 & Unit III advanced methods & Mid-semester demo & Proposal & D1 proposal; B1 competition entries\\ \hline
+9--11 & Unit IV production engineering & Deployment, monitoring & Milestone & D1 milestone; C1 industry work\\ \hline
+12--13 & Unit V governance \& capstone & Ethics gate; final product & Case study, e-portfolio & A3 practical, A4 viva, B3 notebook, C2 log\\ \hline
+14--15 & --- & --- & Portfolio published & 24-hour hackathon (D2--D6), oral defence (D7)\\ \hline
+16 & --- & Skill Passport issued & Register updated & Moderation, grades, attainment\\ \hline
+\end{longtable}}
+\end{center}
+
+\subsection{How the evidence flows}
+\begin{itemize}
+\item The \textbf{studio product} (Policy I) built on the student's \textbf{EXPLORE problem} (Policy II) supplies the proposal, user evidence and repository that Component D of the course assessment (Policy III) builds on.
+\item \textbf{Friday Demo Days} rehearse the launch pitch (D6); the \textbf{Ethics-by-Design gate} prepares the responsible-AI review (D5).
+\item \textbf{Industry-lens problems} provide the employer ratings of Component C.
+\item \textbf{Skill Passport} badges and certifications are recorded alongside Policy III grades and credited to the Academic Bank of Credits.
+\end{itemize}
+
+\section{Roles and Governance}
+\begin{center}
+\begin{tabularx}{\linewidth}{|L{3.8cm}|X|}
+\hline
+\rowcolor{APNavy}\hdr{Role} & \hdr{Responsibilities across the framework}\\ \hline
+Academic Council / Board of Studies & Approve adoption, credits (including the 4-credit Project Studio) and the Policy III scheme; approve curriculum revisions.\\ \hline
+Vice-Chancellor / Dean & Sponsor the transformation; secure laboratories, compute, industry MoUs and budget.\\ \hline
+Head of Department & Maintain the Central Exploration Register; assign problems; appoint juries and mentors; oversee attainment.\\ \hline
+Course coordinators & Run the course pack, three-layer plans, Policy III assessment and records.\\ \hline
+Faculty mentors & Daily stand-ups, studio mentoring, vivas, repository reviews, jury duty.\\ \hline
+Industry \& start-up liaisons & Supply live problems; rate students; sit on juries; co-mentor Semester VII--VIII projects.\\ \hline
+Examination cell & Schedule hackathons and vivas; secure repositories; compute and publish results.\\ \hline
+Students & Maintain repositories, AI-use and reflective logs; build, demo and defend their work.\\ \hline
+\end{tabularx}
+\end{center}
+
+\section{Implementation Roadmap}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.78cm]
+  \foreach \m in {0,3,6,9,12,15,18,21,24}{\draw[APMist] (\m*0.5+3.4,0.4) -- (\m*0.5+3.4,-6.6); \node[font=\scriptsize,text=APGrey] at (\m*0.5+3.4,0.75) {M\m};}
+  \foreach \y/\t/\s/\e/\c in {0/Skill-gap audit \& plan/0/2/APNavy, -1/Statutory approval/1/4/APNavy, -2/FDP \& mentor training/2/5/APSky, -3/Problem bank \& register/2/5/APSky, -4/Pilot semester (1 dept)/5/11/APGold, -5/Review \& revision/11/13/APGreen, -6/Scale-up (all depts)/13/24/APGold}{
+    \node[anchor=east,font=\small,text=APNavy] at (3.2,\y) {\t};
+    \fill[\c,rounded corners=2pt] (\s*0.5+3.4,\y-0.3) rectangle (\e*0.5+3.4,\y+0.3);}
+\end{tikzpicture}
+\figcaption{Figure 15. A typical 24-month adoption roadmap (M = month).}
+\end{center}
+
+\subsection{Engagement models}
+\begin{center}
+\begin{tabularx}{\linewidth}{|L{3.4cm}|L{3.6cm}|X|}
+\hline
+\rowcolor{APNavy}\hdr{Model} & \hdr{Scope} & \hdr{Includes}\\ \hline
+Pilot Programme & One department, one semester & Skill-gap audit, mentor training, Problem Bank set-up, one FDP, one bootcamp, one Policy III course, readiness assessment\\ \hline
+Department Partnership & Up to four departments, one academic year & Adds curriculum revision with OBE mapping, semester explorer mapped to the syllabus, live projects, Policy IV courses, research mentoring and placement drives\\ \hline
+University Alliance & Whole institution, multi-year MoU & Adds institution-wide timetable and credit design, Centre of Excellence, Ph.D.\ co-supervision, incubation and patents, annual skill-horizon review\\ \hline
+\end{tabularx}
+\end{center}
+
+\subsection{Resource requirements}
+Laboratories with reliable power and internet; cloud/GPU credits for every student; an auto-grading platform; a department GitHub organisation; a panel of industry partners; faculty time for studios, vivas and juries recognised in workload; and logistics for Demo Days and hackathons.
+
+\section{Measuring Success}
+\begin{center}
+\begin{tabularx}{\linewidth}{|L{4.6cm}|X|L{2.9cm}|}
+\hline
+\rowcolor{APNavy}\hdr{Indicator} & \hdr{Measure} & \hdr{Reported}\\ \hline
+Project completion & Share of students completing their semester project with repository, live URL and case study & Each semester\\ \hline
+Verified skills & Skill Passport badges and certifications earned per student & Each semester\\ \hline
+CO attainment & Direct (Policy III) and indirect (exit survey) attainment against targets & Each semester\\ \hline
+Portfolio quality & Eight-project CV completeness by Semester VIII & Annually\\ \hline
+Competition results & Students in top 50\% / 25\% / 10\% leaderboard bands & Each semester\\ \hline
+Employer view & Mean employer rating (C1) and jury scores (D3, D6) & Each semester\\ \hline
+Graduate outcomes & Placement, higher study, start-ups and publications & Annually\\ \hline
+Accreditation & Evidence packaged for NBA and NAAC criteria & Annually\\ \hline
+\end{tabularx}
+\end{center}
+
+\section{Conclusion}
+India's AI economy is growing faster than its supply of job-ready talent, and the skills employers need are changing faster than syllabi. This compendium answers with four connected policies and one teaching mechanism: students \emph{learn by morning and build by evening} (Policy I), each solving a \emph{distinct real problem every semester} (Policy II), \emph{assessed entirely on demonstrated skill} (Policy III), through an \emph{enterprise AI curriculum} designed backwards from industry needs (Policy IV), and every topic taught in three layers, from foundation to application to a real product.
+
+\begin{keybox}[Invitation.]
+Vice-Chancellors, Deans and Heads of Department who wish to adopt, pilot or adapt any part of this framework are invited to write to \textbf{ceo@algoprofessor.com} or visit \url{https://www.policies.algoprofessor.com}.
+\end{keybox}
+
+% =====================================================================
+\section*{\color{APNavy}References}
+\addcontentsline{toc}{section}{References}
+{\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.2em]
+\item World Economic Forum (2025). \emph{The Future of Jobs Report 2025}. Geneva: WEF. \url{https://www.weforum.org/publications/the-future-of-jobs-report-2025/}
+\item Deloitte India and Nasscom (2024). \emph{Advancing India's AI Skills: Interventions and Programmes Needed}. \url{https://www.deloitte.com/in/en/issues/generative-ai/advancing-india-ai-skills.html}
+\item ETS / Wheebox with CII, AICTE and AIU (2025). \emph{India Skills Report 2026}. Summary as reported by Careers360 and others, November 2025.
+\item NITI Aayog (2026). Report on graduate skills and employment, as reported by \emph{Business Today}, 27 August 2026.
+\item Ministry of Education, Government of India (2020). \emph{National Education Policy 2020}.
+\item Satyanarayana, S. (2026). \emph{Policies I and II: Learn by Morning, Build by Evening and the EXPLORE Framework}. \url{https://www.policies.algoprofessor.com}; \url{https://campus.algoprofessor.com}
+\item Satyanarayana, S. (2026). \emph{Examination Reform Policy 2026}, Ref.\ AP/EXR/2026/02. \url{https://github.com/drssnaiml1-cell/algoprofessor-exam-reform-policy}
+\item Satyanarayana, S. (2026). \emph{Enterprise AI Product Development Curriculum}. \url{https://github.com/drssnaiml1-cell/enterprise-ai-syllabus}
+\item Mitchell, M.\ et al.\ (2019). Model Cards for Model Reporting. \emph{Proceedings of FAT* 2019}.
+\item National Institute of Standards and Technology (2023). \emph{AI Risk Management Framework (AI RMF 1.0)}.
+\end{enumerate}}
+
+\vspace{10pt}
+{\color{APGold}\rule{\linewidth}{0.8pt}}
+\begin{center}
+\textbf{\color{APNavy}Issued by}\\[26pt]
+\rule{6cm}{0.4pt}\\[2pt]
+\textbf{Dr S Satyanarayana}, Ph.D., PDF(AI), FARSC\\
+Founder, CEO \& Chief Agentic AI Scientist, AlgoProfessor AI R\&D Solutions\\
+Dr.\ S.\ Satyanarayana Policy Consulting\\
+{\color{APGrey}ceo@algoprofessor.com\\\url{www.policies.algoprofessor.com} \,$\cdot$\, \url{www.algoprofessor.com}}
+\end{center}
+
+\end{document}

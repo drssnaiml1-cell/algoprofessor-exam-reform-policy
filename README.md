@@ -37,6 +37,8 @@
 > Applies to UG/PG AI, ML & Data Science programmes · aligned with **NEP 2020** and **NBA/NAAC** outcome-based attainment.<br>
 > The written end-semester exam is replaced by a product hackathon. **All 100 marks come from demonstrated skill.**
 
+📚 **[Education Policy Compendium 2026 (21 pages, PDF)](compendium/AlgoProfessor_Education_Policy_Compendium_2026.pdf)**: all four policies by Dr S Satyanarayana in one framework (Policy I Learn by Morning, Build by Evening; Policy II EXPLORE; Policy III this Examination Reform; Policy IV the [Enterprise AI Curriculum](https://github.com/drssnaiml1-cell/enterprise-ai-syllabus)), the Three-Layer Teaching Mechanism, the curriculum development method and today's industry needs, with 15 diagrams. Policies I and II: [www.policies.algoprofessor.com](https://www.policies.algoprofessor.com).
+
 📘 **[Read the complete policy (20 pages, PDF)](AlgoProfessor_Exam_Reform_Policy_2026_Full.pdf)**: procedures, rubrics, grading, AI-use rules, roles, moderation, appeals, OBE attainment, implementation roadmap and annexures (calendar, hackathon schedule, rubric, employer form, AI-use log, student declaration).
 
 ---
@@ -211,6 +213,7 @@ algoprofessor-exam-reform-policy/
 ├── AlgoProfessor_Exam_Reform_Policy_2026_Full.pdf   # complete 20-page policy
 ├── AlgoProfessor_Exam_Reform_Policy_2026.tex        # LaTeX source of the one-page summary
 ├── AlgoProfessor_Exam_Reform_Policy_2026.pdf        # one-page summary
+├── compendium/                                     # Education Policy Compendium 2026 (LaTeX + PDF)
 ├── index.html                                  # interactive GitHub Pages site
 ├── assets/
 │   ├── algoprofessor-logo.png                  # logo
