@@ -1,5 +1,7 @@
 <div align="center">
 
+<a href="https://www.algoprofessor.com"><img src="assets/algoprofessor-logo.png" alt="AlgoProfessor" width="220"></a>
+
 # 🎓 AlgoProfessor Examination Reform Policy 2026
 
 ### A skill-first, 100-mark framework that replaces the written end-semester exam
@@ -114,6 +116,7 @@ flowchart LR
 |---|---|
 | [`AlgoProfessor_Exam_Reform_Policy_2026.tex`](AlgoProfessor_Exam_Reform_Policy_2026.tex) | LaTeX source of the one-page policy |
 | [`AlgoProfessor_Exam_Reform_Policy_2026.pdf`](AlgoProfessor_Exam_Reform_Policy_2026.pdf) | Compiled one-page A4 PDF |
+| [`assets/`](assets) | AlgoProfessor logo and icon |
 | [`index.html`](index.html) | Interactive GitHub Pages site (no external dependencies) |
 | [`.github/workflows/build-pdf.yml`](.github/workflows/build-pdf.yml) | Recompiles the PDF on every change to the `.tex` file |
 
@@ -154,6 +157,8 @@ Universities and colleges that want to **adopt it, pilot it in one department, o
 ---
 
 <div align="center">
+
+<img src="assets/algoprofessor-icon.png" alt="AlgoProfessor" width="56">
 
 **Dr S Satyanarayana** Ph.D., PDF(AI), FARSC
 Founder, CEO & Chief Agentic AI Scientist, AlgoProfessor
