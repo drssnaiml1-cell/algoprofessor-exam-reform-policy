@@ -1,0 +1,23 @@
+name: Build PDF
+
+on:
+  push:
+    paths: ["**.tex", ".github/workflows/build-pdf.yml"]
+  pull_request:
+    paths: ["**.tex"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile LaTeX
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: AlgoProfessor_Exam_Reform_Policy_2026.tex
+      - name: Upload PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: AlgoProfessor_Exam_Reform_Policy_2026
+          path: AlgoProfessor_Exam_Reform_Policy_2026.pdf
