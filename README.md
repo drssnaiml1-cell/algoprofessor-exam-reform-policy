@@ -8,7 +8,8 @@
 
 <p align="center">
   <a href="https://drssnaiml1-cell.github.io/algoprofessor-exam-reform-policy/"><img src="https://img.shields.io/badge/Live_site-Interactive_policy-000080?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live interactive site"></a>
-  <a href="AlgoProfessor_Exam_Reform_Policy_2026.pdf"><img src="https://img.shields.io/badge/Policy-One--page_PDF-FF9933?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="One-page policy PDF"></a>
+  <a href="AlgoProfessor_Exam_Reform_Policy_2026_Full.pdf"><img src="https://img.shields.io/badge/Full_Policy-20--page_PDF-FF9933?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Complete 20-page policy PDF"></a>
+  <a href="AlgoProfessor_Exam_Reform_Policy_2026.pdf"><img src="https://img.shields.io/badge/Summary-One--page_PDF-000080?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="One-page summary PDF"></a>
   <a href="mailto:ceo@algoprofessor.com"><img src="https://img.shields.io/badge/Implement_it-ceo%40algoprofessor.com-138808?style=for-the-badge&logo=maildotru&logoColor=white" alt="Contact ceo@algoprofessor.com"></a>
   <img src="https://img.shields.io/badge/Aligned-NEP_2020-FF9933?style=for-the-badge" alt="NEP 2020">
   <img src="https://img.shields.io/badge/OBE-NBA_%7C_NAAC-000080?style=for-the-badge" alt="NBA and NAAC">
@@ -35,6 +36,8 @@
 > **AlgoProfessor AI R&D Solutions · Hyderabad** · Policy Ref **AP/EXR/2026/02** · Effective **Academic Year 2027–28**<br>
 > Applies to UG/PG AI, ML & Data Science programmes · aligned with **NEP 2020** and **NBA/NAAC** outcome-based attainment.<br>
 > The written end-semester exam is replaced by a product hackathon. **All 100 marks come from demonstrated skill.**
+
+📘 **[Read the complete policy (20 pages, PDF)](AlgoProfessor_Exam_Reform_Policy_2026_Full.pdf)**: procedures, rubrics, grading, AI-use rules, roles, moderation, appeals, OBE attainment, implementation roadmap and annexures (calendar, hackathon schedule, rubric, employer form, AI-use log, student declaration).
 
 ---
 
@@ -204,8 +207,10 @@ Extra time and assistive tools for documented needs; free GPU/cloud credits for 
 
 ```
 algoprofessor-exam-reform-policy/
-├── AlgoProfessor_Exam_Reform_Policy_2026.tex   # LaTeX source of the one-page policy
-├── AlgoProfessor_Exam_Reform_Policy_2026.pdf   # compiled A4 PDF
+├── AlgoProfessor_Exam_Reform_Policy_2026_Full.tex   # LaTeX source of the complete policy
+├── AlgoProfessor_Exam_Reform_Policy_2026_Full.pdf   # complete 20-page policy
+├── AlgoProfessor_Exam_Reform_Policy_2026.tex        # LaTeX source of the one-page summary
+├── AlgoProfessor_Exam_Reform_Policy_2026.pdf        # one-page summary
 ├── index.html                                  # interactive GitHub Pages site
 ├── assets/
 │   ├── algoprofessor-logo.png                  # logo
@@ -216,7 +221,8 @@ algoprofessor-exam-reform-policy/
 ```
 
 ```bash
-pdflatex AlgoProfessor_Exam_Reform_Policy_2026.tex   # build the PDF
+pdflatex AlgoProfessor_Exam_Reform_Policy_2026_Full.tex   # complete policy (run twice for contents)
+pdflatex AlgoProfessor_Exam_Reform_Policy_2026.tex        # one-page summary
 python3 tools/make_svgs.py                          # rebuild the animated SVGs
 ```
 

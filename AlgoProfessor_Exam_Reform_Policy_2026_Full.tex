@@ -1,0 +1,750 @@
+% =====================================================================
+%  AlgoProfessor Examination Reform Policy 2026 -- Complete Policy Document
+%  Skill-first, 100-mark assessment framework
+%  Times New Roman (mathptmx) · A4 · navy-and-gold palette
+%  Compile twice: pdflatex AlgoProfessor_Exam_Reform_Policy_2026_Full.tex
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=2.3cm,bottom=2.2cm,left=2.2cm,right=2.2cm,headheight=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}                      % Times New Roman
+\usepackage[table]{xcolor}
+\usepackage{graphicx,tabularx,longtable,multirow,array,booktabs}
+\usepackage{enumitem,titlesec,fancyhdr,lastpage,tocloft,pifont}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\usepackage{amssymb,needspace}
+
+% ---------------- Colour codes ----------------------------------------
+\definecolor{APNavy}{HTML}{1F3864}
+\definecolor{APGold}{HTML}{B8860B}
+\definecolor{APCream}{HTML}{F3ECD9}
+\definecolor{APMist}{HTML}{E4E9F2}
+\definecolor{APGrey}{HTML}{444444}
+\arrayrulecolor{APNavy!45}
+
+% ---------------- Headings ----------------------------------------------
+\titleformat{\section}{\Needspace{9\baselineskip}\color{APNavy}\Large\bfseries}{\thesection.}{0.6em}{}[{\color{APGold}\titlerule[1pt]}]
+\titleformat{\subsection}{\Needspace{6\baselineskip}\color{APNavy}\large\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\color{APGold!85!black}\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{16pt}{8pt}
+\titlespacing*{\subsection}{0pt}{11pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{1}
+
+% ---------------- Contents styling ---------------------------------------
+\renewcommand{\cftsecfont}{\bfseries\color{APNavy}}
+\renewcommand{\cftsecpagefont}{\bfseries\color{APNavy}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{4pt}
+\renewcommand{\contentsname}{\color{APNavy}Contents}
+
+% ---------------- Header / footer -----------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\raisebox{-0.25\height}{\includegraphics[height=20pt]{assets/algoprofessor-logo.png}}\hspace{6pt}\color{APNavy}\small\bfseries Examination Reform Policy 2026}
+\fancyhead[R]{\color{APGrey}\small Policy Ref.\ AP/EXR/2026/02}
+\fancyfoot[L]{\color{APGrey}\footnotesize AlgoProfessor AI R\&D Solutions, Hyderabad}
+\fancyfoot[R]{\color{APNavy}\footnotesize Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrule}{{\color{APGold}\hrule height 0.8pt width\headwidth}}
+\renewcommand{\footrule}{{\color{APGold}\hrule height 0.4pt width\headwidth}}
+\fancypagestyle{plain}{}
+
+% ---------------- Body -----------------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.25}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.5em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\hdr}[1]{\textcolor{white}{\bfseries #1}}
+\newcommand{\clause}[1]{\textbf{\color{APNavy}#1}\enspace}
+
+\newtcolorbox{keybox}[1][]{colback=APCream,colframe=APGold,boxrule=0.8pt,arc=2pt,left=8pt,right=8pt,top=5pt,bottom=5pt,
+  fonttitle=\bfseries,coltitle=APNavy,colbacktitle=APCream,title={#1},attach title to upper,after title={\enspace}}
+\newtcolorbox{notebox}{colback=APMist,colframe=APNavy,boxrule=0.6pt,arc=2pt,left=8pt,right=8pt,top=5pt,bottom=5pt}
+
+\begin{document}
+
+% =====================================================================
+%  COVER
+% =====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+
+\centering
+{\color{APGold}\rule{\linewidth}{2.2pt}}\\[-9pt]
+{\color{APGold}\rule{\linewidth}{0.6pt}}\\[1.4cm]
+\includegraphics[width=6.2cm]{assets/algoprofessor-logo.png}\\[0.8cm]
+{\color{APGold}\large\bfseries ALGOPROFESSOR AI R\&D SOLUTIONS \,$\cdot$\, HYDERABAD}\\[1.1cm]
+{\color{APNavy}\fontsize{34}{40}\selectfont\bfseries Examination Reform\\[6pt] Policy 2026}\\[0.7cm]
+{\color{APNavy}\Large\itshape A Skill-First, 100-Mark Assessment Framework}\\[0.25cm]
+{\color{APGrey}\large Skill Mastery Labs \,$\cdot$\, Kaggle \& Open Competitions \,$\cdot$\, Industry Evaluation \,$\cdot$\, Hackathon End-Examination}\\[1.3cm]
+\begin{tcolorbox}[colback=APCream,colframe=APGold,boxrule=0.8pt,arc=3pt,width=0.82\linewidth,halign=center]
+\large\color{APNavy}\textbf{Complete Policy Document}\\[3pt]
+\normalsize Policy Ref.\ AP/EXR/2026/02 \quad$\cdot$\quad Version 1.0 \quad$\cdot$\quad December 2026\\
+Effective from Academic Year 2027--28\\
+Applies to UG/PG programmes in Artificial Intelligence, Machine Learning and Data Science
+\end{tcolorbox}
+\vfill
+{\color{APNavy}\large\bfseries Dr S Satyanarayana}\\[2pt]
+{\color{APGrey}Ph.D., PDF(AI), FARSC}\\[2pt]
+{\color{APNavy}Founder, CEO \& Chief Agentic AI Scientist, AlgoProfessor}\\[2pt]
+{\color{APGrey}\small ceo@algoprofessor.com \,$\cdot$\, www.algoprofessor.com}\\[0.9cm]
+{\color{APGold}\rule{\linewidth}{0.6pt}}\\[-9pt]
+{\color{APGold}\rule{\linewidth}{2.2pt}}
+\end{titlepage}
+\setcounter{page}{2}
+
+% =====================================================================
+%  DOCUMENT CONTROL
+% =====================================================================
+\section*{\color{APNavy}Document Control}
+\addcontentsline{toc}{section}{Document Control}
+\begin{tabularx}{\linewidth}{|L{4.2cm}|X|}
+\hline
+\rowcolor{APNavy}\hdr{Item} & \hdr{Detail}\\ \hline
+Title & Examination Reform Policy 2026: A Skill-First, 100-Mark Assessment Framework\\ \hline
+Policy reference & AP/EXR/2026/02\\ \hline
+Version & 1.0 (complete policy; supersedes the one-page summary as the governing text)\\ \hline
+Issued by & AlgoProfessor AI R\&D Solutions, Hyderabad\\ \hline
+Author \& approving authority & Dr S Satyanarayana, Ph.D., PDF(AI), FARSC, Founder, CEO \& Chief Agentic AI Scientist\\ \hline
+Date of issue & December 2026\\ \hline
+Effective from & Academic Year 2027--28, subject to adoption by the institution's statutory bodies (Section~\ref{sec:adoption})\\ \hline
+Applies to & UG and PG courses in AI, ML and Data Science with a substantial practical or project component\\ \hline
+Review cycle & Annually, after each academic year's results (Section~\ref{sec:review})\\ \hline
+Companion documents & One-page policy summary; interactive framework and score calculator (GitHub)\\ \hline
+Contact & ceo@algoprofessor.com\\ \hline
+\end{tabularx}
+
+\subsection*{\color{APNavy}Revision history}
+\begin{tabularx}{\linewidth}{|C{1.6cm}|C{2.6cm}|X|}
+\hline
+\rowcolor{APNavy}\hdr{Version} & \hdr{Date} & \hdr{Change}\\ \hline
+0.1 & December 2026 & One-page summary (AP/EXR/2026/01)\\ \hline
+0.2 & December 2026 & Revised marks architecture with top-university benchmarks (AP/EXR/2026/02)\\ \hline
+1.0 & December 2026 & Complete policy: procedures, rubrics, governance, grievance redressal and annexures\\ \hline
+\end{tabularx}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+% =====================================================================
+\section{Preamble}
+% =====================================================================
+Conventional end-semester examinations in technology programmes reward the recall of facts within a fixed time. Employers, however, hire graduates for what they can build, explain, test and deliver. In Artificial Intelligence, Machine Learning and Data Science this gap is especially wide: the core skills are writing working code, handling real data, judging model quality and risk, working in teams, and communicating results. A three-hour written paper measures little of this.
+
+The National Education Policy 2020 calls for a shift from summative, rote-based assessment towards regular, formative and competency-based assessment that tests higher-order skills such as analysis, critical thinking and application. Outcome-based accreditation by NBA and NAAC similarly expects institutions to show that course outcomes have been attained through valid, measurable evidence.
+
+This policy answers both calls. It replaces the written end-semester examination with a \textbf{skill-first framework of 100 marks}, every one of which is earned through demonstrated skill. Each assessment element is adapted from a proven practice at a leading university and is fully specified here, with procedures, rubrics, roles and safeguards, so that an institution can adopt it with confidence.
+
+\begin{keybox}[Core principle.]
+Students are assessed on what they can \emph{build, defend and ship}. Zero marks are awarded for memorisation alone.
+\end{keybox}
+
+% =====================================================================
+\section{Objectives}
+% =====================================================================
+This policy aims to:
+\begin{enumerate}
+\item assess the practical, professional and ethical competencies that AI, ML and Data Science graduates need at work;
+\item replace a single high-stakes written examination with continuous, multi-source evidence of learning;
+\item give every student repeated chances to reach mastery, with feedback, rather than one chance to perform;
+\item bring industry judgement, open global competitions and real users into assessment;
+\item make each student's individual contribution visible and fairly rewarded, even in team work;
+\item embed responsible-AI practice and honest use of generative-AI tools into every assessment;
+\item generate reliable, auditable evidence of course-outcome attainment for NBA and NAAC; and
+\item remain fair, inclusive and affordable, so that a student's access to hardware or connections never decides a grade.
+\end{enumerate}
+
+% =====================================================================
+\section{Scope and Applicability}
+% =====================================================================
+\clause{3.1} This policy applies to undergraduate and postgraduate courses in Artificial Intelligence, Machine Learning, Data Science and allied computing disciplines that have a substantial practical, laboratory or project component.
+
+\clause{3.2} It applies to theory-cum-practical courses, laboratory courses, project-based courses and professional electives. For purely theoretical or mathematical courses, an institution may adopt Components A and D only and redistribute marks under Section~\ref{sec:adaptation}.
+
+\clause{3.3} It covers all assessment for an adopting course: continuous internal assessment and the end-semester examination together form the single 100-mark scheme described here.
+
+\clause{3.4} It applies to students, faculty, course coordinators, heads of department, examination cells, external examiners and industry partners involved in the course.
+
+\clause{3.5} Where the regulations of an affiliating university or statutory body prescribe a different structure, this policy is applied to the extent those regulations allow, as described in Section~\ref{sec:adoption}.
+
+% =====================================================================
+\section{Definitions}
+% =====================================================================
+\begin{longtable}{|L{4.1cm}|p{10.9cm}|}
+\hline
+\rowcolor{APNavy}\hdr{Term} & \hdr{Meaning in this policy}\\ \hline
+\endhead
+Component & One of the four parts of the 100-mark scheme: A (Skill Mastery Labs), B (Kaggle \& Open Competitions), C (Industry Skill Evaluation) and D (End-Semester Hackathon \& Product Development).\\ \hline
+Assessment element & A separately marked activity within a component, such as the weekly problem sets or the oral defence.\\ \hline
+Competency checkpoint & A short, focused, practical test of one defined skill, marked against a mastery standard, which may be re-attempted once.\\ \hline
+Mastery standard & The minimum level of performance, defined in the rubric, at which a student is judged to have acquired a skill.\\ \hline
+Approved competition & A Kaggle, Zindi, AIcrowd, DrivenData or similar data-science competition listed by the department at the start of the semester.\\ \hline
+Leaderboard band & The marks awarded according to a student's percentile rank on the final private leaderboard (Section~\ref{sec:compB}).\\ \hline
+Industry partner & An organisation that provides a live problem or mini-internship and nominates a supervisor to rate students.\\ \hline
+Hackathon end-examination & The 24-hour, on-campus product-development event that replaces the written end-semester examination.\\ \hline
+Product jury & The panel that evaluates hackathon outcomes: internal faculty, one external examiner and one industry expert.\\ \hline
+Oral defence & An individual examination in which a student explains and defends their own contribution to the team project.\\ \hline
+Contribution evidence & Version-control history, task boards, design documents and peer assessment used to establish individual contribution.\\ \hline
+AI-use disclosure log & A record, kept by each student, of every generative-AI tool used, the prompts given, and where the output was used (Annexure~E).\\ \hline
+Responsible-AI review & A structured assessment of a product's bias, privacy, safety and transparency, documented in a model card and risk log.\\ \hline
+Moderation & The review of a sample of marked work by a second examiner to confirm that marking is consistent and fair.\\ \hline
+\end{longtable}
+
+% =====================================================================
+\section{Guiding Principles}
+% =====================================================================
+\begin{enumerate}
+\item \textbf{Authenticity.} Tasks mirror real professional work: real data, real users, real deployment and real reviewers.
+\item \textbf{Validity.} Each element measures the skill it claims to measure, and is mapped to course outcomes and Bloom's levels.
+\item \textbf{Mastery over one-shot performance.} Students receive feedback and a second chance on core skills.
+\item \textbf{Individual accountability.} Team work is assessed, but every student's own contribution is verified through viva, oral defence and contribution evidence.
+\item \textbf{Transparency.} Rubrics, weightings, deadlines and appeal routes are published to students at the start of the semester.
+\item \textbf{Multiple evaluators.} Faculty, external examiners, industry experts, automated tests and peer review each contribute, reducing the bias of any single marker.
+\item \textbf{Integrity and honesty.} Generative-AI tools are permitted with full disclosure; undisclosed use and copying are penalised.
+\item \textbf{Equity and inclusion.} Reasonable adjustments are made for documented needs, and compute resources are provided to all.
+\item \textbf{Responsibility.} Ethical, legal and social consequences of AI systems are assessed, not merely discussed.
+\end{enumerate}
+
+% =====================================================================
+\section{Regulatory and Pedagogical Alignment}
+% =====================================================================
+\subsection{National Education Policy 2020}
+The framework implements NEP~2020's direction towards continuous, formative and competency-based assessment; experiential, project-based and inquiry-driven learning; multidisciplinary problem solving; and the integration of industry exposure into higher education.
+
+\subsection{UGC grading and credit system}
+Final results are reported on the UGC 10-point letter-grade scale (Section~\ref{sec:grading}), so that grades remain compatible with the Choice Based Credit System, SGPA/CGPA computation and the Academic Bank of Credits.
+
+\subsection{NBA and NAAC outcome-based education}
+Every assessment element is mapped to course outcomes (COs), which map to programme outcomes (POs) and programme-specific outcomes (PSOs). Section~\ref{sec:obe} prescribes how attainment is computed directly from the marks of this scheme.
+
+\subsection{Bloom's taxonomy}
+The scheme deliberately weights the higher cognitive levels. Most marks come from \emph{Apply}, \emph{Analyse}, \emph{Evaluate} and \emph{Create} tasks, with \emph{Remember} and \emph{Understand} assessed inside vivas and checkpoints rather than in a recall paper.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|L{3.0cm}|X|C{2.2cm}|}
+\hline
+\rowcolor{APNavy}\hdr{Bloom's level} & \hdr{Where it is assessed} & \hdr{Approx.\ marks}\\ \hline
+Remember / Understand & Concept questions inside the code-explain viva and checkpoints & 8\\ \hline
+Apply & Weekly problem sets, checkpoints, competition submissions & 25\\ \hline
+Analyse & Debugging practical, leaderboard improvement, user validation, industry problem & 22\\ \hline
+Evaluate & Responsible-AI review, notebook write-up, reflective log, oral defence & 20\\ \hline
+Create & Prototype, engineering quality, product launch, proposal & 25\\ \hline
+\rowcolor{APMist}\multicolumn{2}{|r|}{\textbf{Total}} & \textbf{100}\\ \hline
+\end{tabularx}
+\end{center}
+
+% =====================================================================
+\section{Assessment Architecture}
+\label{sec:architecture}
+% =====================================================================
+The scheme has four components totalling 100 marks. There is no separate written end-semester paper.
+
+\begin{center}
+{\small
+\begin{longtable}{|L{2.9cm}|L{6.2cm}|C{1.1cm}|L{4.1cm}|}
+\hline
+\rowcolor{APNavy}\hdr{Component} & \hdr{Assessment element} & \hdr{Marks} & \hdr{Adapted from}\\ \hline
+\endhead
+\multirow{4}{=}{\textbf{\color{APNavy}A. Skill Mastery Labs}} & A1. Weekly skill problem sets, auto-graded with hidden tests & 8 & Harvard CS50 problem sets\\ \cline{2-4}
+ & A2. Competency checkpoints, mastery-based, one re-attempt & 7 & Olin College competency assessment\\ \cline{2-4}
+ & A3. Live coding \& debugging practical (open tools) & 5 & Industry technical interview\\ \cline{2-4}
+ & A4. Code-explain viva: defend your own code & 5 & Oxford / Cambridge tutorial viva\\ \hline
+\rowcolor{APMist}\multicolumn{2}{|r|}{\textbf{Sub-total A}} & \textbf{25} & \\ \hline
+\multirow{3}{=}{\textbf{\color{APNavy}B. Kaggle \& Open Competitions}} & B1. Valid submissions in at least two approved competitions & 5 & Kaggle / Zindi / AIcrowd\\ \cline{2-4}
+ & B2. Leaderboard percentile band & 5 & Final private leaderboard\\ \cline{2-4}
+ & B3. Public notebook / technical write-up & 5 & Open-science peer review\\ \hline
+\rowcolor{APMist}\multicolumn{2}{|r|}{\textbf{Sub-total B}} & \textbf{15} & \\ \hline
+\multirow{2}{=}{\textbf{\color{APNavy}C. Industry Skill Evaluation}} & C1. Live industry problem or mini-internship, rated by the employer on a competency rubric & 6 & University of Waterloo co-op evaluation\\ \cline{2-4}
+ & C2. Reflective learning log \& skill self-assessment & 4 & Waterloo Future Ready Talent Framework\\ \hline
+\rowcolor{APMist}\multicolumn{2}{|r|}{\textbf{Sub-total C}} & \textbf{10} & \\ \hline
+\multirow{7}{=}{\textbf{\color{APNavy}D. End-Semester Hackathon \& Product Development}} & D1. Proposal \& mid-semester milestone report & 5 & Stanford CS229 / CS230 projects\\ \cline{2-4}
+ & D2. Problem framing \& user validation & 5 & Olin Collaborative Design; MIT 2.009\\ \cline{2-4}
+ & D3. Working prototype / MVP: live demonstration & 15 & MIT 2.009 alpha prototype\\ \cline{2-4}
+ & D4. Engineering quality: tests, CI, deployment, README & 8 & CS50 final project; DevOps practice\\ \cline{2-4}
+ & D5. Responsible-AI review: bias, privacy, safety, model card & 5 & Model cards; NIST AI RMF\\ \cline{2-4}
+ & D6. Product-launch pitch \& product sheet to industry jury & 5 & MIT 2.009 Prototype Launch\\ \cline{2-4}
+ & D7. Individual oral defence on the team project & 7 & Aalborg University PBL examination\\ \hline
+\rowcolor{APMist}\multicolumn{2}{|r|}{\textbf{Sub-total D}} & \textbf{50} & \\ \hline
+\rowcolor{APNavy}\multicolumn{2}{|r|}{\hdr{GRAND TOTAL}} & \cellcolor{APGold}\hdr{100} & \hdr{Replaces the written exam}\\ \hline
+\end{longtable}}
+\end{center}
+
+\begin{notebox}
+\textbf{Individual and team marks.} Of the 100 marks, \textbf{59} are earned individually (A1--A4, B1--B3, C1--C2, D7 and the individual share of D6) and \textbf{41} are earned as a team (D1--D5 and the team share of D6), subject to the individual-contribution adjustment in Section~\ref{sec:contrib}.
+\end{notebox}
+
+\noindent Universities are named as sources of inspiration only. None is affiliated with or endorses this policy.
+
+% =====================================================================
+\section{Component A: Skill Mastery Labs (25 marks)}
+% =====================================================================
+\textbf{Purpose.} To build and verify core technical skills continuously throughout the semester, with feedback and a second chance on essential competencies.
+
+\subsection{A1. Weekly skill problem sets (8 marks)}
+\begin{itemize}
+\item \textbf{Format.} One problem set per week for 10 teaching weeks, each solvable in four to six hours. Problems are released on the course platform with a starter repository.
+\item \textbf{Marking.} Submissions are checked by an automated grader with visible and hidden test cases (correctness, 70\%) and by a short style and documentation check (30\%).
+\item \textbf{Computation.} The best 8 of 10 problem-set scores are averaged and scaled to 8 marks, so that illness or a difficult week does not penalise a student.
+\item \textbf{Late work.} Up to 48 hours late with a 20\% deduction; after that, zero, unless an extension is granted under Section~\ref{sec:inclusion}.
+\end{itemize}
+
+\subsection{A2. Competency checkpoints (7 marks)}
+\begin{itemize}
+\item \textbf{Format.} Four to six supervised, 30--45 minute practical checkpoints, each testing one defined competency (for example: data cleaning, model evaluation, hyper-parameter tuning, deployment of an inference API).
+\item \textbf{Mastery standard.} Each checkpoint is marked against a four-level rubric (Annexure~C, generic form). \emph{Proficient} or above is mastery.
+\item \textbf{Re-attempt.} A student who does not reach mastery may re-attempt the checkpoint once, on a parallel task, within two weeks. The higher score counts.
+\item \textbf{Computation.} The mean checkpoint score is scaled to 7 marks.
+\end{itemize}
+
+\subsection{A3. Live coding and debugging practical (5 marks)}
+\begin{itemize}
+\item \textbf{Format.} A 60-minute individual practical near the end of the semester. The student receives a working but faulty ML pipeline and must locate and fix defects, then extend it with a small feature.
+\item \textbf{Tools.} Open-book and open-internet, as at work. Generative-AI assistants may be used only if disclosed in the AI-use log; the examiner may ask the student to explain any line.
+\item \textbf{Marking.} Defects found and fixed (2), quality of the extension (2), and clarity of the student's spoken reasoning during the task (1).
+\end{itemize}
+
+\subsection{A4. Code-explain viva (5 marks)}
+\begin{itemize}
+\item \textbf{Format.} A 10--12 minute individual viva on two pieces of the student's own submitted code, chosen by the examiner.
+\item \textbf{Questions.} Why the approach was chosen; what each part does; what would break under changed inputs; how it could be improved; and one conceptual question on the underlying theory.
+\item \textbf{Integrity link.} If a student cannot explain code they submitted, the examiner records this, and the related A1 or A2 marks may be reviewed under Section~\ref{sec:integrity}.
+\end{itemize}
+
+% =====================================================================
+\section{Component B: Kaggle and Open Competitions (15 marks)}
+\label{sec:compB}
+% =====================================================================
+\textbf{Purpose.} To test skills against real data, real metrics and a global peer group, and to build a public portfolio.
+
+\subsection{Approved competitions}
+\clause{9.1.1} At the start of the semester the department publishes a list of at least five approved competitions on Kaggle, Zindi, AIcrowd, DrivenData or similar platforms, chosen to match the course outcomes and to close before the hackathon.
+
+\clause{9.1.2} Where no suitable live competition exists, the department may host a private in-class competition on the same platforms with a hidden test set.
+
+\clause{9.1.3} Students register using their institutional e-mail address and record their platform username with the course coordinator in the first two weeks.
+
+\subsection{B1. Valid submissions (5 marks)}
+Five marks are awarded for valid, scored submissions to at least two approved competitions, with code in the student's own repository. One competition only earns 2 marks.
+
+\subsection{B2. Leaderboard percentile band (5 marks)}
+Marks are awarded for the student's best percentile rank on a final \emph{private} leaderboard of an approved competition:
+
+\begin{center}
+\begin{tabular}{|C{4cm}|C{3cm}|}
+\hline
+\rowcolor{APNavy}\hdr{Final private leaderboard rank} & \hdr{Marks}\\ \hline
+Top 10\% & 5\\ \hline
+Top 25\% & 4\\ \hline
+Top 50\% & 3\\ \hline
+Valid submission below top 50\% & 1\\ \hline
+\end{tabular}
+\end{center}
+
+For in-class competitions, percentile is computed among the enrolled cohort. Team entries are permitted only if each member's contribution is shown in a shared repository; the band is then awarded to each member whose contribution is verified.
+
+\subsection{B3. Public notebook or technical write-up (5 marks)}
+The student publishes one public notebook or a technical write-up (1,000--1,500 words) explaining their approach, experiments, results and what did not work. It is marked for clarity (2), technical depth (2) and honest evaluation of limitations (1). Community votes may be noted but do not decide marks.
+
+\subsection{Competition integrity}
+Using multiple accounts, sharing code privately between competing teams, hand-labelling test data, or probing the leaderboard to infer hidden labels breaches platform rules and this policy, and results in zero for Component B, in addition to any action under Section~\ref{sec:integrity}. Forked public notebooks must be credited.
+
+% =====================================================================
+\section{Component C: Industry Skill Evaluation (10 marks)}
+% =====================================================================
+\textbf{Purpose.} To have practising professionals judge student work against workplace standards.
+
+\subsection{C1. Live industry problem or mini-internship (6 marks)}
+\begin{itemize}
+\item \textbf{Sourcing.} The department maintains a panel of industry partners, including start-ups, research labs and AlgoProfessor projects, each offering a scoped problem of 20--40 hours.
+\item \textbf{Supervision.} Each partner nominates a supervisor. A faculty mentor is also assigned.
+\item \textbf{Evaluation.} At the end, the supervisor completes the employer evaluation form (Annexure~D), rating the student on five competencies: technical skill, problem solving, communication, teamwork and professionalism, each on a 1--5 scale.
+\item \textbf{Computation.} The total of the five ratings (maximum 25) is scaled to 6 marks. The faculty mentor checks the form for completeness and may request evidence.
+\item \textbf{Fallback.} If an industry placement is not available, the department provides an equivalent problem set by an industry expert and evaluated by that expert on the same form.
+\end{itemize}
+
+\subsection{C2. Reflective learning log and skill self-assessment (4 marks)}
+The student keeps a fortnightly reflective log (about 300 words per entry) on what they learned, what was difficult and what they will do differently, and completes a skill self-assessment at the start and end of the semester. It is marked for depth of reflection (2), use of evidence (1) and realistic, specific improvement goals (1).
+
+% =====================================================================
+\section{Component D: End-Semester Hackathon and Product Development (50 marks)}
+% =====================================================================
+\textbf{Purpose.} To replace the written end-semester examination with a product-development examination in which teams frame a real problem, build a working product, test and deploy it, assess its risks, launch it to an expert jury, and individually defend their work.
+
+\subsection{Teams and problem domains}
+\clause{11.1.1} Teams of three or four students are formed by week 4, either by students' choice or by the coordinator to balance skills. Solo projects are not permitted, except under Section~\ref{sec:inclusion}.
+
+\clause{11.1.2} The department publishes four to six problem \emph{domains} (for example: health, agriculture, education, climate, finance, public services) by week 4. Teams prepare within a chosen domain but do not see the specific problem statement until the hackathon begins.
+
+\subsection{D1. Proposal and mid-semester milestone (5 marks)}
+\begin{itemize}
+\item \textbf{Proposal} (week 6, 2 marks): a two-page document stating the user group, the kind of problem, the data sources and the planned technical approach.
+\item \textbf{Milestone} (week 10, 3 marks): a four-page report on data collected, baseline model results, a prototype skeleton and remaining risks.
+\item \textbf{Research fast-track.} If a paper arising from the project is accepted at a Scopus-indexed conference or journal before results are declared, the team receives the full 5 marks for D1.
+\end{itemize}
+
+\subsection{D2. Problem framing and user validation (5 marks)}
+During the semester each team interviews at least five potential users or domain experts and records the findings. At the hackathon they must show how the final problem statement and design respond to that evidence. Marked for quality of user evidence (2), clarity of problem framing (2) and design decisions traced to evidence (1).
+
+\subsection{The 24-hour hackathon end-examination}
+\begin{itemize}
+\item \textbf{Timing.} Held during the institution's end-semester examination window, on campus, over 24 hours (schedule in Annexure~B).
+\item \textbf{Problem release.} Specific problem statements within each domain are released at the start. Pre-written code may be reused only if it is in the team's repository before the start and declared.
+\item \textbf{Facilities.} Laboratories, power, internet, refreshments, rest areas and cloud/GPU credits are provided. A faculty invigilator is present throughout; students may leave and return under the institution's safety rules.
+\item \textbf{Repository.} All work is committed to a single repository with timestamps; commits after the deadline are not assessed.
+\item \textbf{Safety and wellbeing.} Rest breaks are encouraged. No student is required to remain awake for the full period; a designated rest area is provided.
+\end{itemize}
+
+\subsection{D3. Working prototype / MVP (15 marks)}
+Assessed in a live demonstration to the product jury using the rubric in Annexure~C: core functionality works end-to-end (6), model or algorithm quality with evidence (4), usability for the intended user (3) and technical ambition (2).
+
+\subsection{D4. Engineering quality (8 marks)}
+Automated tests and evidence of testing (2), continuous integration (1), a deployed and reachable instance or reproducible container (2), code quality and structure (1), and a README with setup, usage and a short demo video (2).
+
+\subsection{D5. Responsible-AI review (5 marks)}
+Each team submits a model card and a risk log covering fairness and bias testing, data privacy and consent, safety and misuse risks, transparency, and limitations. The review follows the structure of model cards and the NIST AI Risk Management Framework. Marked for identification of real risks (2), quality of mitigation (2) and honesty about limitations (1).
+
+\subsection{D6. Product-launch pitch and product sheet (5 marks)}
+A seven-minute launch presentation with a live demonstration, followed by five minutes of jury questions, and a one-page product sheet. Each jury member rates the presentation, the product and the evidence of user need. Three marks are a team score; two marks are awarded individually for each member's part in the presentation and answers.
+
+\subsection{D7. Individual oral defence (7 marks)}
+\label{sec:contrib}
+Within three days of the hackathon, each student faces a 15-minute individual oral examination with at least two jury members. The student explains their own contribution, the reasoning behind key decisions, and how they would extend or fix the product. Marked for depth of understanding (3), ownership of contribution (2) and quality of reasoning under questioning (2).
+
+\begin{keybox}[Individual-contribution adjustment.]
+Team marks for D1--D5 are multiplied by an individual factor between 0.6 and 1.1, set by the jury from the oral defence, version-control history and a confidential peer assessment, so that a student who contributed little cannot receive the full team mark and an exceptional contributor is recognised. The adjusted mark is capped at the element's maximum.
+\end{keybox}
+
+\subsection{Product jury}
+The jury for each group of teams includes at least two internal faculty members, one external examiner appointed by the examination authority, and one industry expert. Each member scores independently on the published rubric; the jury then meets to reconcile any score differing by more than 20\% of the element maximum.
+
+% =====================================================================
+\section{Passing, Grading and Result Computation}
+\label{sec:grading}
+% =====================================================================
+\subsection{Passing criteria}
+A student passes the course only if both conditions are met:
+\begin{enumerate}
+\item at least \textbf{40 of 100} marks overall; and
+\item at least \textbf{20 of 50} marks in Component D.
+\end{enumerate}
+The second condition ensures that no student passes on continuous work alone without showing they can build and defend a product.
+
+\subsection{Letter grades}
+\begin{center}
+\begin{tabular}{|C{2.3cm}|C{1.25cm}|C{1.25cm}|C{1.25cm}|C{1.25cm}|C{1.25cm}|C{1.25cm}|C{1.25cm}|C{1.25cm}|}
+\hline
+\rowcolor{APNavy}\hdr{Marks} & \hdr{$\geq$90} & \hdr{80--89} & \hdr{70--79} & \hdr{60--69} & \hdr{55--59} & \hdr{50--54} & \hdr{40--49} & \hdr{$<$40}\\ \hline
+Grade & O & A+ & A & B+ & B & C & P & F\\ \hline
+Grade point & 10 & 9 & 8 & 7 & 6 & 5 & 4 & 0\\ \hline
+\end{tabular}
+\end{center}
+A student who meets the overall threshold but not the Component D threshold receives grade F. Institutions using relative grading under their regulations may apply it to the 100-mark total after the passing criteria are checked.
+
+\subsection{Computation}
+\[
+\text{Total} = A_{25} + B_{15} + C_{10} + D_{50},\qquad
+D_{50} = f_i\,(D1{+}D2{+}D3{+}D4{+}D5) + D6 + D7,
+\]
+where $f_i \in [0.6,\,1.1]$ is the individual-contribution factor, with each element capped at its maximum. Marks are rounded to the nearest whole number only at the final total.
+
+\subsection{Supplementary assessment}
+\begin{itemize}
+\item A student who fails because of Component D may take a \textbf{supplementary hackathon}, held once per semester, individually or in a supplementary team, under the same rubric. Marks from Components A--C are carried forward.
+\item A student who fails because of the overall total may, in addition, redo missed or failed A2 checkpoints and the C2 log within the supplementary window.
+\item Component B results are carried forward; a new approved competition may be entered if one is open.
+\item The maximum grade after a supplementary assessment follows the institution's regulations for supplementary examinations.
+\end{itemize}
+
+% =====================================================================
+\section{Academic Integrity and Generative-AI Use}
+\label{sec:integrity}
+% =====================================================================
+\subsection{Permitted use of generative AI}
+Generative-AI tools (for example code assistants and chat models) may be used in all components \textbf{only if disclosed}. For each use, the student records in the AI-use disclosure log (Annexure~E) the tool, the prompt or purpose, and the file or section where the output was used. The essence of the work, and the ability to explain it, must remain the student's own.
+
+\subsection{Prohibited conduct}
+\begin{itemize}
+\item undisclosed use of generative-AI output;
+\item submitting code, notebooks or text written by another person without credit;
+\item impersonation, or another person sitting a viva, checkpoint or practical;
+\item fabricating data, results, user interviews or industry evaluations;
+\item competition misconduct as described in Section~\ref{sec:compB}; and
+\item committing work to a hackathon repository after the deadline or misrepresenting prior work as new.
+\end{itemize}
+
+\subsection{Consequences}
+\begin{center}
+\begin{tabularx}{\linewidth}{|L{4.2cm}|X|}
+\hline
+\rowcolor{APNavy}\hdr{Severity} & \hdr{Consequence}\\ \hline
+Minor (first instance, e.g.\ incomplete disclosure log) & Warning; correction of the log within 72 hours; no mark change if corrected.\\ \hline
+Moderate (e.g.\ undisclosed AI use or uncredited code in one element) & Zero for that element; recorded with the Academic Integrity Committee.\\ \hline
+Serious (e.g.\ impersonation, fabrication, repeated moderate breach) & Zero for the component, referral to the institution's disciplinary authority under its regulations.\\ \hline
+\end{tabularx}
+\end{center}
+Every decision follows a hearing in which the student may explain and present evidence, and may be appealed under Section~\ref{sec:grievance}.
+
+% =====================================================================
+\section{Inclusion, Accessibility and Equity}
+\label{sec:inclusion}
+% =====================================================================
+\begin{itemize}
+\item \textbf{Reasonable adjustments.} Students with documented disabilities or health conditions receive adjustments such as extra time in checkpoints and practicals, assistive technology, alternative viva formats, or adjusted hackathon roles and rest arrangements.
+\item \textbf{Compute equity.} Every student receives institutional GPU/cloud credits and laboratory access, so that personal hardware never affects a grade.
+\item \textbf{Connectivity.} Laboratories with reliable internet are open for competition and problem-set work; offline alternatives are provided where a platform is inaccessible.
+\item \textbf{Language.} Vivas and oral defences assess technical understanding, not fluency; students may use the institution's permitted languages of instruction.
+\item \textbf{Extensions and absence.} Medical or bereavement circumstances, with evidence, entitle a student to an extension, a re-scheduled checkpoint or viva, or the supplementary hackathon without penalty.
+\item \textbf{Safety.} Overnight hackathon arrangements follow the institution's safety, transport and anti-harassment rules, with separate rest areas and a staff contact available at all times.
+\end{itemize}
+
+% =====================================================================
+\section{Roles and Responsibilities}
+% =====================================================================
+\begin{longtable}{|L{3.8cm}|p{11.2cm}|}
+\hline
+\rowcolor{APNavy}\hdr{Role} & \hdr{Responsibilities}\\ \hline
+\endhead
+Academic Council / Board of Studies & Approve adoption of the policy and any adaptations; approve course outcomes and assessment schemes.\\ \hline
+Dean / Head of Department & Appoint coordinators and juries; secure industry partners, laboratories and compute credits; oversee moderation and results.\\ \hline
+Course coordinator & Publish the scheme, rubrics and calendar; list approved competitions and problem domains; collate marks; maintain records.\\ \hline
+Faculty mentors & Guide teams and industry placements; mark A1--A4, B3, C2; serve on juries; give feedback.\\ \hline
+External examiner & Sit on the product jury; review a sample of marked work; report on standards to the examination authority.\\ \hline
+Industry partner \& expert & Provide live problems; rate students on the employer form; sit on the product jury and judge the launch pitch.\\ \hline
+Examination cell & Schedule the hackathon and vivas; secure repositories and records; compute and publish results; run the supplementary assessment.\\ \hline
+Academic Integrity Committee & Investigate suspected breaches; hold hearings; recommend consequences.\\ \hline
+Student & Follow the policy; keep the AI-use disclosure log and reflective log; commit work regularly; contribute fairly to the team; attend vivas and the hackathon.\\ \hline
+\end{longtable}
+
+% =====================================================================
+\section{Quality Assurance and Moderation}
+% =====================================================================
+\begin{enumerate}
+\item \textbf{Published rubrics.} All rubrics are published in week 1 and are not changed during the semester.
+\item \textbf{Calibration.} Before marking D3--D7, jury members jointly mark two sample projects to agree standards.
+\item \textbf{Double marking.} At least 10\% of A3, A4, B3 and C2 work, and all D3 and D7 marks, are marked or witnessed by two examiners.
+\item \textbf{Moderation.} The external examiner reviews a sample covering the highest, lowest and borderline (38--42 and 18--22 in D) marks.
+\item \textbf{Record keeping.} Repositories, rubrics, jury score sheets, employer forms, AI-use logs and viva notes are retained for at least the period required by the institution and accrediting bodies (and not less than five years) for audit.
+\item \textbf{Result analysis.} After each semester the department analyses grade distributions, component scores and attainment, and reports findings to the Board of Studies.
+\end{enumerate}
+
+% =====================================================================
+\section{Grievance Redressal and Appeals}
+\label{sec:grievance}
+% =====================================================================
+\begin{center}
+\begin{tabularx}{\linewidth}{|C{1.1cm}|L{4.2cm}|X|C{2.6cm}|}
+\hline
+\rowcolor{APNavy}\hdr{Stage} & \hdr{Action} & \hdr{Who decides} & \hdr{Time limit}\\ \hline
+1 & Request clarification of marks for any element & Faculty member who marked it & 5 working days of publication\\ \hline
+2 & Formal review of a component mark & Course coordinator with a second examiner & 7 working days of Stage 1\\ \hline
+3 & Appeal against a Stage 2 decision or an integrity finding & Departmental Grievance Committee including one member outside the course & 10 working days of Stage 2\\ \hline
+4 & Final appeal & Institution's statutory grievance authority & As per institutional regulations\\ \hline
+\end{tabularx}
+\end{center}
+A review may raise or lower a mark. Hackathon demonstrations cannot be repeated on appeal, so jury score sheets, recordings (where consented) and repository history are the evidence of record.
+
+% =====================================================================
+\section{Outcome-Based Education and Attainment}
+\label{sec:obe}
+% =====================================================================
+\subsection{Illustrative course-outcome mapping}
+Each adopting course maps its own COs to elements. An illustrative mapping:
+\begin{center}
+{\small
+\begin{tabularx}{\linewidth}{|C{1.1cm}|X|L{3.6cm}|C{1.9cm}|}
+\hline
+\rowcolor{APNavy}\hdr{CO} & \hdr{Course outcome (the student will be able to\ldots)} & \hdr{Assessed in} & \hdr{Bloom level}\\ \hline
+CO1 & apply core algorithms and tools to solve well-defined problems & A1, A2 & Apply\\ \hline
+CO2 & analyse and debug data pipelines and models & A3, B1, B2 & Analyse\\ \hline
+CO3 & explain and justify technical choices & A4, D7 & Evaluate\\ \hline
+CO4 & communicate experiments and results to technical and lay audiences & B3, D6 & Evaluate\\ \hline
+CO5 & work professionally on a real-world problem in a team & C1, C2, D2 & Apply / Analyse\\ \hline
+CO6 & design, build, test and deploy a responsible AI product & D1, D3, D4, D5 & Create\\ \hline
+\end{tabularx}}
+\end{center}
+
+\subsection{Attainment computation}
+\begin{enumerate}
+\item For each CO, the percentage of students scoring at least 60\% of the marks of the elements mapped to it is computed.
+\item Attainment levels: Level 3 if at least 70\% of students reach the target; Level 2 if 60--69\%; Level 1 if 50--59\%; otherwise not attained. Institutions may use their own approved thresholds.
+\item Direct attainment from this scheme is combined with indirect attainment (course-exit survey) in the ratio approved by the institution, typically 80:20.
+\item CO attainment is propagated to POs and PSOs through the approved CO--PO mapping matrix.
+\end{enumerate}
+
+% =====================================================================
+\section{Adoption and Adaptation by Institutions}
+\label{sec:adoption}
+\label{sec:adaptation}
+% =====================================================================
+\clause{19.1} This policy is a model framework. It takes effect in an institution only after approval by its Board of Studies and Academic Council, and, where applicable, its affiliating university.
+
+\clause{19.2} Where regulations require a fixed internal/external split (for example 40:60 or 50:50), Component D, which is jury-assessed with an external examiner and industry expert, may be designated as the external end-semester examination, and Components A--C as internal assessment, with weightings scaled proportionally.
+
+\clause{19.3} For courses without a natural industry or competition link, Components B and C may be reduced, with their marks redistributed to A2 and D3 in proportion, provided Component D remains at least 40\% of the total.
+
+\clause{19.4} Any adaptation must preserve the two passing conditions, the individual oral defence, the AI-use disclosure requirement and the grievance procedure.
+
+% =====================================================================
+\section{Implementation Roadmap}
+% =====================================================================
+\begin{center}
+\begin{tabularx}{\linewidth}{|L{2.8cm}|L{2.6cm}|X|}
+\hline
+\rowcolor{APNavy}\hdr{Phase} & \hdr{Timeline} & \hdr{Key activities}\\ \hline
+1. Preparation & Months 1--3 & Statutory approval; faculty training on rubrics and juries; industry-partner panel; compute credits; platform set-up.\\ \hline
+2. Pilot & One semester & Run in one or two courses; collect student, faculty and partner feedback; external review of the pilot.\\ \hline
+3. Review & One month & Analyse results and attainment; revise rubrics and logistics; report to the Academic Council.\\ \hline
+4. Scale-up & Following year & Extend to all eligible AI, ML and Data Science courses; publish an annual report.\\ \hline
+5. Continuous improvement & Ongoing & Annual review under Section~\ref{sec:review}; share practice with peer institutions.\\ \hline
+\end{tabularx}
+\end{center}
+
+\subsection{Resource requirements}
+\begin{itemize}
+\item laboratories with reliable power and internet for continuous work and the 24-hour hackathon;
+\item cloud/GPU credits for every student, and an automated grading platform;
+\item a version-control organisation for course repositories;
+\item a panel of industry partners and experts, and honoraria for external jurors as per institutional norms;
+\item faculty time for vivas, juries and mentoring, recognised in workload calculations; and
+\item hackathon logistics: refreshments, rest areas, security and transport.
+\end{itemize}
+
+% =====================================================================
+\section{Review and Amendment}
+\label{sec:review}
+% =====================================================================
+This policy is reviewed annually after results are declared, using result analysis, attainment data, student and employer feedback, and external examiner reports. Amendments are recorded in the revision history and take effect from the following semester. Rubrics and weightings are never changed during a semester in which they apply.
+
+% =====================================================================
+\clearpage
+\section*{\color{APNavy}Annexures}
+\addcontentsline{toc}{section}{Annexures}
+
+\subsection*{Annexure A: Model semester calendar}
+\addcontentsline{toc}{section}{\quad Annexure A: Model semester calendar}
+\begin{center}
+\begin{tabularx}{\linewidth}{|C{1.8cm}|X|}
+\hline
+\rowcolor{APNavy}\hdr{Week} & \hdr{Activities and deadlines}\\ \hline
+1 & Scheme, rubrics and calendar published; approved competitions listed; platform accounts registered\\ \hline
+1--10 & Weekly problem sets (A1); fortnightly reflective log entries (C2)\\ \hline
+3, 5, 7, 9, 11 & Competency checkpoints (A2) and re-attempt windows\\ \hline
+4 & Teams formed; problem domains published; industry problems allocated (C1)\\ \hline
+6 & Project proposal (D1)\\ \hline
+4--12 & User interviews (D2); industry problem work (C1); competition work (B1--B2)\\ \hline
+10 & Milestone report (D1)\\ \hline
+12 & Live coding and debugging practical (A3); public notebook or write-up (B3)\\ \hline
+13 & Code-explain vivas (A4); employer evaluation forms due (C1); final skill self-assessment (C2)\\ \hline
+14--15 & End-semester window: 24-hour hackathon (D3--D6); oral defences (D7) within three days\\ \hline
+16 & Moderation, result computation and publication\\ \hline
+\end{tabularx}
+\end{center}
+
+\subsection*{Annexure B: 24-hour hackathon schedule}
+\addcontentsline{toc}{section}{\quad Annexure B: 24-hour hackathon schedule}
+\begin{center}
+\begin{tabularx}{\linewidth}{|C{2.6cm}|X|}
+\hline
+\rowcolor{APNavy}\hdr{Time} & \hdr{Activity}\\ \hline
+Day 1, 09:00 & Registration, repository check, integrity briefing\\ \hline
+09:30 & Release of problem statements within each domain\\ \hline
+10:00--13:00 & Problem framing; design review with mentor (no code marking)\\ \hline
+13:00--20:00 & Build sprint; mentors available; meals provided\\ \hline
+20:00 & Checkpoint: each team shows a running skeleton to the invigilator\\ \hline
+20:00--Day 2, 06:00 & Build, test and deploy; rest area open; optional rest\\ \hline
+Day 2, 06:00 & Code freeze for features; testing, model card and risk log only\\ \hline
+08:00 & Final repository commit; deployed link and product sheet submitted\\ \hline
+09:00 & End of hackathon\\ \hline
+10:00--17:00 & Product-launch pitches and live demonstrations to the jury\\ \hline
+Within 3 days & Individual oral defences (D7)\\ \hline
+\end{tabularx}
+\end{center}
+
+\subsection*{Annexure C: Generic four-level rubric}
+\addcontentsline{toc}{section}{\quad Annexure C: Generic four-level rubric}
+{\small
+\begin{longtable}{|L{2.5cm}|L{2.95cm}|L{2.95cm}|L{2.95cm}|L{2.95cm}|}
+\hline
+\rowcolor{APNavy}\hdr{Criterion} & \hdr{Exemplary (100\%)} & \hdr{Proficient (75\%)} & \hdr{Developing (50\%)} & \hdr{Beginning (25\%)}\\ \hline
+\endhead
+Functionality & Works end-to-end on all tested cases, including edge cases & Works on main cases; minor defects & Partly works; major gaps & Does not run or barely runs\\ \hline
+Technical quality & Well chosen, justified methods with strong evidence & Sound methods with adequate evidence & Methods weakly justified or evaluated & Inappropriate methods or no evaluation\\ \hline
+Engineering practice & Tested, versioned, deployed, documented & Mostly tested and documented & Little testing or documentation & No testing or documentation\\ \hline
+Responsible AI & Real risks identified, measured and mitigated & Main risks identified with some mitigation & Generic risks only & Risks ignored\\ \hline
+Communication & Clear, concise, persuasive; answers questions with insight & Clear; answers most questions & Partly clear; struggles with questions & Unclear; cannot answer questions\\ \hline
+Understanding (viva) & Explains reasoning deeply and extends ideas & Explains own work correctly & Partial explanation & Cannot explain own work\\ \hline
+\end{longtable}}
+\textit{Proficient} or above constitutes mastery for competency checkpoints (A2). Element-specific rubrics are derived from this template and published in week 1.
+
+\subsection*{Annexure D: Employer evaluation form (C1)}
+\addcontentsline{toc}{section}{\quad Annexure D: Employer evaluation form (C1)}
+\begin{center}
+\begin{tabularx}{\linewidth}{|X|C{0.7cm}|C{0.7cm}|C{0.7cm}|C{0.7cm}|C{0.7cm}|}
+\hline
+\rowcolor{APNavy}\hdr{Competency (rate 1 = unsatisfactory to 5 = outstanding)} & \hdr{1} & \hdr{2} & \hdr{3} & \hdr{4} & \hdr{5}\\ \hline
+Technical skill: quality and correctness of the work delivered & $\square$ & $\square$ & $\square$ & $\square$ & $\square$\\ \hline
+Problem solving: approach to unclear or difficult tasks & $\square$ & $\square$ & $\square$ & $\square$ & $\square$\\ \hline
+Communication: written and spoken updates, documentation & $\square$ & $\square$ & $\square$ & $\square$ & $\square$\\ \hline
+Teamwork: collaboration with colleagues and supervisor & $\square$ & $\square$ & $\square$ & $\square$ & $\square$\\ \hline
+Professionalism: reliability, deadlines, ethics & $\square$ & $\square$ & $\square$ & $\square$ & $\square$\\ \hline
+\end{tabularx}
+\end{center}
+Organisation: \hrulefill\quad Supervisor name \& designation: \hrulefill\\[6pt]
+Comments: \hrulefill\\[6pt]
+Signature \& date: \hrulefill
+
+\subsection*{Annexure E: Generative-AI use disclosure log}
+\addcontentsline{toc}{section}{\quad Annexure E: Generative-AI use disclosure log}
+\begin{center}
+\begin{tabularx}{\linewidth}{|C{1.9cm}|L{2.6cm}|X|L{3.4cm}|}
+\hline
+\rowcolor{APNavy}\hdr{Date} & \hdr{Tool} & \hdr{Prompt or purpose} & \hdr{Where output was used}\\ \hline
+ & & & \\[8pt] \hline
+ & & & \\[8pt] \hline
+ & & & \\[8pt] \hline
+\end{tabularx}
+\end{center}
+Kept as a file named \texttt{AI\_USE\_LOG.md} in each repository, and submitted with every assessed element.
+
+\subsection*{Annexure F: Student declaration}
+\addcontentsline{toc}{section}{\quad Annexure F: Student declaration}
+\begin{tcolorbox}[colback=white,colframe=APNavy,boxrule=0.6pt,arc=2pt]
+I declare that the work I submit for assessment under this policy is my own, or is clearly credited to its source; that I have recorded every use of generative-AI tools in my disclosure log; that I can explain any part of my submitted work; and that I will follow the integrity rules of this policy and of the platforms I use.
+
+\vspace{8pt}
+Name: \hrulefill\quad Enrolment no.: \hrulefill\\[8pt]
+Course: \hrulefill\quad Signature \& date: \hrulefill
+\end{tcolorbox}
+
+\subsection*{Annexure G: Sources of practice}
+\addcontentsline{toc}{section}{\quad Annexure G: Sources of practice}
+The following practices informed the design. They are cited as inspiration only; none of these institutions is affiliated with or endorses this policy.
+\begin{itemize}
+\item \textbf{Harvard University, CS50:} weekly problem sets checked against tests; a final project with README and demo video.
+\item \textbf{Olin College of Engineering:} competency-based assessment; Collaborative Design with user research.
+\item \textbf{Massachusetts Institute of Technology, 2.009 Product Engineering Processes:} team alpha prototypes and a public product-launch presentation to industry guests.
+\item \textbf{Stanford University, CS229 / CS230:} projects with proposal, milestone, poster and final report, aiming for publishable work.
+\item \textbf{University of Waterloo, Co-operative Education:} employer evaluation of students against a competency framework.
+\item \textbf{Aalborg University, Problem-Based Learning:} project reports examined orally, with individual accountability.
+\item \textbf{University of Oxford / University of Cambridge:} tutorial-style questioning of a student's own reasoning.
+\item \textbf{Model Cards for Model Reporting} and the \textbf{NIST AI Risk Management Framework:} structure for the responsible-AI review.
+\end{itemize}
+
+% =====================================================================
+\vspace{14pt}
+{\color{APGold}\rule{\linewidth}{0.8pt}}
+\begin{center}
+\textbf{\color{APNavy}Approved and issued by}\\[30pt]
+\rule{6cm}{0.4pt}\\[2pt]
+\textbf{Dr S Satyanarayana}, Ph.D., PDF(AI), FARSC\\
+Founder, CEO \& Chief Agentic AI Scientist, AlgoProfessor AI R\&D Solutions, Hyderabad\\
+{\color{APGrey}ceo@algoprofessor.com \,$\cdot$\, www.algoprofessor.com}\\[10pt]
+{\small\itshape Institutions wishing to adopt, pilot or adapt this policy may write to ceo@algoprofessor.com.}
+\end{center}
+
+\end{document}
