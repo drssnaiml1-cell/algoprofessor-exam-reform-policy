@@ -292,3 +292,11 @@ def contact():
 
 for f in (banner, author, stats, donut, scheme, journey, benchmarks, grading, contact):
     f()
+
+# AlgoProfessor letterhead style: 3D blocks, tricolour kept (tools/letterhead_style.py)
+import sys as _sys  # noqa: E402
+
+_sys.path.insert(0, "tools")
+from letterhead_style import restyle_dir  # noqa: E402
+
+restyle_dir(OUT, keep_colours=True)
